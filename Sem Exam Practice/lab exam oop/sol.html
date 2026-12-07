@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>sol.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>\newpage</p>
+<h1 id="how-to-use-this-manual">How to Use This Manual</h1>
+<p>This manual covers all seven labs of your COMP116 OOP course. Every question follows the
+same structure: <strong>Question → Concepts Used → Algorithm → Complete Program → Code
+Explanation → Expected Output → Viva Questions → Common Mistakes → Exam Tips</strong>.</p>
+<p>Read the <em>Concepts Used</em> box first to refresh your memory, then trace through the code
+before checking the explanation. A <strong>Last Minute Revision</strong> section is included at the
+end with all syntax cheat-sheets.</p>
+<p>\newpage</p>
+<h1 id="lab-1--basics-functions-references-pointers-arrays-namespaces">Lab 1 — Basics: Functions, References, Pointers, Arrays, Namespaces</h1>
+<h2 id="question-1">Question 1</h2>
+<p><strong>Write a program that takes two integers from the user and prints the following: Sum of
+the two numbers, Product of the two numbers.</strong></p>
+<h3 id="concept-used">Concept Used</h3>
+<ul>
+<li>Variables and data types</li>
+<li>Standard input/output (<code>cin</code>, <code>cout</code>)</li>
+<li>Basic arithmetic operators</li>
+</ul>
+<h3 id="algorithm">Algorithm</h3>
+<ol>
+<li>Declare two integer variables.</li>
+<li>Read both values from the user using <code>cin</code>.</li>
+<li>Compute the sum by adding the two numbers.</li>
+<li>Compute the product by multiplying the two numbers.</li>
+<li>Print both results using <code>cout</code>.</li>
+</ol>
+<h3 id="complete-c-program">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> num1, num2;
+
+    <span class="hljs-comment">// Take input from user</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter first number: &quot;</span>;
+    cin &gt;&gt; num1;
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter second number: &quot;</span>;
+    cin &gt;&gt; num2;
+
+    <span class="hljs-comment">// Calculate sum and product</span>
+    <span class="hljs-type">int</span> sum = num1 + num2;
+    <span class="hljs-type">int</span> product = num1 * num2;
+
+    <span class="hljs-comment">// Print the results</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Sum = &quot;</span> &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Product = &quot;</span> &lt;&lt; product &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation">Code Explanation</h3>
+<ul>
+<li><code>cin &gt;&gt; num1;</code> reads a value typed by the user and stores it in <code>num1</code>.</li>
+<li><code>sum = num1 + num2;</code> and <code>product = num1 * num2;</code> perform the required arithmetic.</li>
+<li><code>cout</code> is used to display the final results with a label for clarity.</li>
+</ul>
+<h3 id="expected-output">Expected Output</h3>
+<pre class="hljs"><code><div>Enter first number: 10
+Enter second number: 20
+Sum = 30
+Product = 200
+</div></code></pre>
+<h3 id="viva-questions">Viva Questions</h3>
+<ol>
+<li><strong>What is the difference between <code>cin</code> and <code>cout</code>?</strong>
+<code>cin</code> reads input from the keyboard; <code>cout</code> writes output to the screen.</li>
+<li><strong>What header file is needed for input/output?</strong>
+<code>&lt;iostream&gt;</code>.</li>
+<li><strong>What does <code>using namespace std;</code> do?</strong>
+It lets us use names like <code>cout</code>, <code>cin</code>, <code>endl</code> without writing <code>std::</code> before them.</li>
+<li><strong>What is <code>endl</code> used for?</strong>
+It inserts a newline and flushes the output buffer.</li>
+<li><strong>What is the return type of <code>main()</code> and why?</strong>
+<code>int</code>, because it returns a status code to the operating system (0 = success).</li>
+</ol>
+<h3 id="common-mistakes">Common Mistakes</h3>
+<ul>
+<li>Forgetting to include <code>&lt;iostream&gt;</code>.</li>
+<li>Using <code>=</code> instead of <code>&gt;&gt;</code> while reading input.</li>
+<li>Not declaring variables before use.</li>
+<li>Forgetting <code>return 0;</code> at the end of <code>main()</code>.</li>
+</ul>
+<h3 id="exam-tips">Exam Tips</h3>
+<ul>
+<li>Always label your output (e.g., <code>Sum = </code>) — examiners check for readability.</li>
+<li>Keep variable names meaningful (<code>num1</code>, <code>num2</code> instead of <code>a</code>, <code>b</code>).</li>
+<li>Double-check the data type matches the expected input.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-2">Question 2</h2>
+<p><strong>Write a function to swap two numbers (using references).</strong></p>
+<h3 id="concept-used-1">Concept Used</h3>
+<ul>
+<li>Function definition and call</li>
+<li>Pass by reference (<code>&amp;</code>)</li>
+<li>Call by value vs call by reference</li>
+</ul>
+<h3 id="algorithm-1">Algorithm</h3>
+<ol>
+<li>Define a function <code>swap</code> that takes two integer references as parameters.</li>
+<li>Inside the function, use a temporary variable to hold one value.</li>
+<li>Assign the second value into the first, and the temporary value into the second.</li>
+<li>Call the function from <code>main()</code> by passing the two variables directly.</li>
+<li>Print the values before and after calling the function.</li>
+</ol>
+<h3 id="complete-c-program-1">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Function to swap two numbers using references</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">swapNumbers</span><span class="hljs-params">(<span class="hljs-type">int</span> &amp;x, <span class="hljs-type">int</span> &amp;y)</span> </span>{
+    <span class="hljs-type">int</span> temp = x;   <span class="hljs-comment">// store x temporarily</span>
+    x = y;          <span class="hljs-comment">// put y&#x27;s value into x</span>
+    y = temp;       <span class="hljs-comment">// put stored value into y</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> a, b;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter value of a: &quot;</span>;
+    cin &gt;&gt; a;
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter value of b: &quot;</span>;
+    cin &gt;&gt; b;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Before swap: a = &quot;</span> &lt;&lt; a &lt;&lt; <span class="hljs-string">&quot;, b = &quot;</span> &lt;&lt; b &lt;&lt; endl;
+
+    <span class="hljs-built_in">swapNumbers</span>(a, b);   <span class="hljs-comment">// no need to pass address, reference handles it</span>
+
+    cout &lt;&lt; <span class="hljs-string">&quot;After swap: a = &quot;</span> &lt;&lt; a &lt;&lt; <span class="hljs-string">&quot;, b = &quot;</span> &lt;&lt; b &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-1">Code Explanation</h3>
+<ul>
+<li><code>int &amp;x</code> and <code>int &amp;y</code> are references — they are aliases for <code>a</code> and <code>b</code>, so any change
+made to <code>x</code> and <code>y</code> directly changes <code>a</code> and <code>b</code>.</li>
+<li>Because references are used, we do <strong>not</strong> need to return anything; the swap happens
+directly on the original variables.</li>
+<li><code>temp</code> is used to avoid losing the original value of <code>x</code> while swapping.</li>
+</ul>
+<h3 id="expected-output-1">Expected Output</h3>
+<pre class="hljs"><code><div>Enter value of a: 5
+Enter value of b: 9
+Before swap: a = 5, b = 9
+After swap: a = 9, b = 5
+</div></code></pre>
+<h3 id="viva-questions-1">Viva Questions</h3>
+<ol>
+<li><strong>What is a reference variable?</strong>
+An alias (another name) for an already existing variable.</li>
+<li><strong>How is pass-by-reference different from pass-by-value?</strong>
+In pass-by-value a copy is passed, so changes don't affect the original; in
+pass-by-reference the original variable itself is modified.</li>
+<li><strong>Can a reference be null or reassigned to refer to another variable?</strong>
+No, a reference must be initialized when declared and cannot later refer to a
+different variable.</li>
+<li><strong>Why don't we need pointers for this program?</strong>
+References automatically handle the &quot;address&quot; internally, giving simpler syntax than
+pointers while still allowing modification of the caller's variables.</li>
+<li><strong>What would happen if <code>swapNumbers</code> used pass-by-value instead?</strong>
+The values would swap only inside the function; <code>a</code> and <code>b</code> in <code>main()</code> would remain
+unchanged.</li>
+</ol>
+<h3 id="common-mistakes-1">Common Mistakes</h3>
+<ul>
+<li>Forgetting the <code>&amp;</code> symbol, which silently switches to pass-by-value.</li>
+<li>Trying to reference a literal, e.g., <code>swapNumbers(5, 6)</code> (not allowed).</li>
+<li>Not initializing the temporary variable properly.</li>
+</ul>
+<h3 id="exam-tips-1">Exam Tips</h3>
+<ul>
+<li>References are declared using <code>&amp;</code> right after the type, e.g., <code>int &amp;x</code>.</li>
+<li>Say clearly in viva: &quot;reference = another name for the same memory location.&quot;</li>
+<li>Mention that references make function calls cleaner than pointers for simple swaps.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-3">Question 3</h2>
+<p><strong>Try this out and explain the output.</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+   <span class="hljs-type">int</span> a = <span class="hljs-number">10</span>;
+   <span class="hljs-type">int</span>* ptr = &amp;a;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;ptr = &quot;</span> &lt;&lt; ptr &lt;&lt; std::endl;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;&amp;ptr = &quot;</span> &lt;&lt; &amp;ptr &lt;&lt; std::endl;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;&amp;a = &quot;</span> &lt;&lt; &amp;a &lt;&lt; std::endl;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;a = &quot;</span> &lt;&lt; a &lt;&lt; std::endl;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;*ptr = &quot;</span> &lt;&lt; *ptr &lt;&lt; std::endl;
+
+   *ptr = <span class="hljs-number">20</span>;
+   std::cout &lt;&lt; <span class="hljs-string">&quot;a = &quot;</span> &lt;&lt; a &lt;&lt; std::endl;
+}
+</div></code></pre>
+<h3 id="concept-used-2">Concept Used</h3>
+<ul>
+<li>Pointers</li>
+<li>Address-of operator (<code>&amp;</code>)</li>
+<li>Dereference operator (<code>*</code>)</li>
+</ul>
+<h3 id="algorithm-2">Algorithm</h3>
+<ol>
+<li><code>a</code> is a normal integer variable holding the value 10.</li>
+<li><code>ptr</code> is a pointer variable that stores the <strong>address</strong> of <code>a</code>.</li>
+<li>Printing <code>ptr</code> shows the address stored inside it (which is the address of <code>a</code>).</li>
+<li>Printing <code>&amp;ptr</code> shows the address of the pointer variable itself (a different memory
+location, since <code>ptr</code> is also a variable).</li>
+<li>Printing <code>*ptr</code> dereferences the pointer, giving the value stored at that address
+(i.e., the value of <code>a</code>).</li>
+<li><code>*ptr = 20;</code> changes the value at the address <code>ptr</code> points to — which is <code>a</code> — so <code>a</code>
+becomes 20.</li>
+</ol>
+<h3 id="code-explanation-2">Code Explanation</h3>
+<ul>
+<li><code>int* ptr = &amp;a;</code> declares a pointer and initializes it with the address of <code>a</code> using
+the address-of operator <code>&amp;</code>.</li>
+<li><code>ptr</code> and <code>&amp;a</code> print the <strong>same value</strong> because <code>ptr</code> stores the address of <code>a</code>.</li>
+<li><code>&amp;ptr</code> prints a <strong>different</strong> address because the pointer variable itself is stored
+somewhere else in memory.</li>
+<li><code>*ptr = 20;</code> writes through the pointer, so it modifies <code>a</code> directly — this is why the
+final <code>a</code> becomes <code>20</code>.</li>
+</ul>
+<h3 id="expected-output-2">Expected Output</h3>
+<pre class="hljs"><code><div>ptr = 0x7ffe1234abcd
+&amp;ptr = 0x7ffe1234abd4
+&amp;a = 0x7ffe1234abcd
+a = 10
+*ptr = 10
+a = 20
+</div></code></pre>
+<p><em>(Actual hexadecimal addresses will differ each time the program runs — only the
+relationships between them stay the same: <code>ptr == &amp;a</code>, and <code>&amp;ptr</code> is a different
+address.)</em></p>
+<h3 id="viva-questions-2">Viva Questions</h3>
+<ol>
+<li><strong>What does <code>int* ptr</code> mean?</strong>
+<code>ptr</code> is a pointer variable that can store the address of an <code>int</code>.</li>
+<li><strong>Why is <code>ptr</code> equal to <code>&amp;a</code>?</strong>
+Because <code>ptr</code> was initialized to hold the address of <code>a</code>.</li>
+<li><strong>What is the difference between <code>ptr</code> and <code>*ptr</code>?</strong>
+<code>ptr</code> is the address stored in the pointer; <code>*ptr</code> is the value at that address.</li>
+<li><strong>Why does <code>&amp;ptr</code> give a different address than <code>ptr</code>?</strong>
+<code>&amp;ptr</code> is the address of the pointer variable itself, which is a separate memory
+location from <code>a</code>.</li>
+<li><strong>What happens if we dereference an uninitialized pointer?</strong>
+It leads to undefined behavior (may crash) because it points to a random/unknown
+memory location.</li>
+</ol>
+<h3 id="common-mistakes-2">Common Mistakes</h3>
+<ul>
+<li>Confusing <code>ptr</code> (address) with <code>*ptr</code> (value).</li>
+<li>Forgetting to initialize a pointer before dereferencing it.</li>
+<li>Assuming addresses printed will always be the same on every run.</li>
+</ul>
+<h3 id="exam-tips-2">Exam Tips</h3>
+<ul>
+<li>Draw a small memory diagram in the exam if asked — it helps explain pointer questions.</li>
+<li>Remember: <code>&amp;</code> = &quot;address of&quot;, <code>*</code> = &quot;value at address&quot; (dereference).</li>
+<li>Practice explaining this exact program out loud; it is a very common viva question.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-4">Question 4</h2>
+<p><strong>Write a program to input 10 double-precision floating-point numbers from the user,
+store them in an array, and then compute mean and standard deviation of the array.</strong></p>
+<h3 id="concept-used-3">Concept Used</h3>
+<ul>
+<li>Arrays</li>
+<li>Functions</li>
+<li>Loops</li>
+<li>Mathematical formulas (mean, standard deviation)</li>
+</ul>
+<h3 id="algorithm-3">Algorithm</h3>
+<ol>
+<li>Declare an array of 10 <code>double</code> values.</li>
+<li>Read 10 numbers from the user into the array using a loop.</li>
+<li>Compute the mean = (sum of all elements) / 10.</li>
+<li>Compute the variance = average of (each element − mean)² .</li>
+<li>Compute standard deviation = square root of variance.</li>
+<li>Print the mean and standard deviation.</li>
+</ol>
+<h3 id="complete-c-program-2">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span>   <span class="hljs-comment">// for sqrt()</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> SIZE = <span class="hljs-number">10</span>;
+
+<span class="hljs-comment">// Function to calculate mean of the array</span>
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">calculateMean</span><span class="hljs-params">(<span class="hljs-type">double</span> arr[], <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-type">double</span> sum = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        sum += arr[i];
+    }
+    <span class="hljs-keyword">return</span> sum / n;
+}
+
+<span class="hljs-comment">// Function to calculate standard deviation of the array</span>
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">calculateStdDev</span><span class="hljs-params">(<span class="hljs-type">double</span> arr[], <span class="hljs-type">int</span> n, <span class="hljs-type">double</span> mean)</span> </span>{
+    <span class="hljs-type">double</span> sumSquaredDiff = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        sumSquaredDiff += (arr[i] - mean) * (arr[i] - mean);
+    }
+    <span class="hljs-type">double</span> variance = sumSquaredDiff / n;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>(variance);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">double</span> numbers[SIZE];
+
+    <span class="hljs-comment">// Input 10 numbers from user</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter 10 double values:&quot;</span> &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; SIZE; i++) {
+        cout &lt;&lt; <span class="hljs-string">&quot;Value &quot;</span> &lt;&lt; (i + <span class="hljs-number">1</span>) &lt;&lt; <span class="hljs-string">&quot;: &quot;</span>;
+        cin &gt;&gt; numbers[i];
+    }
+
+    <span class="hljs-type">double</span> mean = <span class="hljs-built_in">calculateMean</span>(numbers, SIZE);
+    <span class="hljs-type">double</span> stdDev = <span class="hljs-built_in">calculateStdDev</span>(numbers, SIZE, mean);
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Mean = &quot;</span> &lt;&lt; mean &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Standard Deviation = &quot;</span> &lt;&lt; stdDev &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-3">Code Explanation</h3>
+<ul>
+<li><code>double numbers[SIZE];</code> declares an array that can hold 10 double values.</li>
+<li><code>calculateMean()</code> loops through the array, adds all values, and divides by <code>n</code> to get
+the average.</li>
+<li><code>calculateStdDev()</code> loops through the array again, adds up the squared difference of
+each element from the mean, divides by <code>n</code> to get variance, then takes the square root.</li>
+<li><code>sqrt()</code> from <code>&lt;cmath&gt;</code> is used to calculate the square root for standard deviation.</li>
+</ul>
+<h3 id="expected-output-3">Expected Output</h3>
+<pre class="hljs"><code><div>Enter 10 double values:
+Value 1: 2
+Value 2: 4
+Value 3: 4
+Value 4: 4
+Value 5: 5
+Value 6: 5
+Value 7: 7
+Value 8: 9
+Value 9: 8
+Value 10: 6
+Mean = 5.4
+Standard Deviation = 2
+</div></code></pre>
+<h3 id="viva-questions-3">Viva Questions</h3>
+<ol>
+<li><strong>What is the formula for standard deviation?</strong>
+Square root of the average of squared differences from the mean.</li>
+<li><strong>Why do we pass the array to a function instead of copying it?</strong>
+In C++, arrays passed to a function decay to a pointer, so the function directly
+accesses the original array without making a copy — this is efficient.</li>
+<li><strong>Why is <code>&lt;cmath&gt;</code> included?</strong>
+It provides the <code>sqrt()</code> function needed for standard deviation.</li>
+<li><strong>What is variance?</strong>
+The average of the squared differences between each value and the mean.</li>
+<li><strong>What would happen if we used population vs sample standard deviation?</strong>
+Population divides by <code>n</code>; sample divides by <code>n-1</code>. This program uses population
+standard deviation.</li>
+</ol>
+<h3 id="common-mistakes-3">Common Mistakes</h3>
+<ul>
+<li>Dividing by the wrong count (using <code>SIZE-1</code> when population formula needs <code>SIZE</code>).</li>
+<li>Forgetting to compute the mean <strong>before</strong> the standard deviation.</li>
+<li>Not including <code>&lt;cmath&gt;</code> for <code>sqrt()</code>.</li>
+<li>Mixing <code>int</code> and <code>double</code> causing integer division bugs.</li>
+</ul>
+<h3 id="exam-tips-3">Exam Tips</h3>
+<ul>
+<li>Always compute the mean first — standard deviation depends on it.</li>
+<li>Use meaningful function names like <code>calculateMean</code>, <code>calculateStdDev</code>.</li>
+<li>Mention time complexity if asked: O(n) for each pass through the array.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-5">Question 5</h2>
+<p><strong>Write a program to calculate the volume and surface area of a cube, a cylinder and a
+pyramid using function overloading. Define all the functions related to volume in
+namespace <code>ns1</code> and those of surface area in namespace <code>ns2</code>.</strong></p>
+<h3 id="concept-used-4">Concept Used</h3>
+<ul>
+<li>Function overloading</li>
+<li>Namespaces</li>
+<li>Mathematical formulas for solids</li>
+</ul>
+<h3 id="algorithm-4">Algorithm</h3>
+<ol>
+<li>Create namespace <code>ns1</code> containing three overloaded <code>volume()</code> functions — one each
+for cube, cylinder, and pyramid (differentiated by parameter list).</li>
+<li>Create namespace <code>ns2</code> containing three overloaded <code>surfaceArea()</code> functions similarly.</li>
+<li>In <code>main()</code>, take the required inputs (side, radius/height, base/height) for each
+shape.</li>
+<li>Call the appropriate overloaded function from each namespace using the scope
+resolution operator (<code>ns1::</code>, <code>ns2::</code>).</li>
+<li>Print all results.</li>
+</ol>
+<h3 id="complete-c-program-3">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> PI = <span class="hljs-number">3.14159</span>;
+
+<span class="hljs-comment">// Namespace for all volume-related functions</span>
+<span class="hljs-keyword">namespace</span> ns1 {
+    <span class="hljs-comment">// Volume of cube</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">volume</span><span class="hljs-params">(<span class="hljs-type">double</span> side)</span> </span>{
+        <span class="hljs-keyword">return</span> side * side * side;
+    }
+    <span class="hljs-comment">// Volume of cylinder</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">volume</span><span class="hljs-params">(<span class="hljs-type">double</span> radius, <span class="hljs-type">double</span> height)</span> </span>{
+        <span class="hljs-keyword">return</span> PI * radius * radius * height;
+    }
+    <span class="hljs-comment">// Volume of pyramid (square base)</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">volume</span><span class="hljs-params">(<span class="hljs-type">double</span> baseSide, <span class="hljs-type">double</span> height, <span class="hljs-type">bool</span> isPyramid)</span> </span>{
+        <span class="hljs-keyword">return</span> (baseSide * baseSide * height) / <span class="hljs-number">3</span>;
+    }
+}
+
+<span class="hljs-comment">// Namespace for all surface area related functions</span>
+<span class="hljs-keyword">namespace</span> ns2 {
+    <span class="hljs-comment">// Surface area of cube</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">surfaceArea</span><span class="hljs-params">(<span class="hljs-type">double</span> side)</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-number">6</span> * side * side;
+    }
+    <span class="hljs-comment">// Surface area of cylinder</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">surfaceArea</span><span class="hljs-params">(<span class="hljs-type">double</span> radius, <span class="hljs-type">double</span> height)</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * PI * radius * (radius + height);
+    }
+    <span class="hljs-comment">// Surface area of pyramid (square base, slant height given)</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">surfaceArea</span><span class="hljs-params">(<span class="hljs-type">double</span> baseSide, <span class="hljs-type">double</span> slantHeight, <span class="hljs-type">bool</span> isPyramid)</span> </span>{
+        <span class="hljs-keyword">return</span> (baseSide * baseSide) + (<span class="hljs-number">2</span> * baseSide * slantHeight);
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">double</span> side, radius, height, baseSide, pyramidHeight, slantHeight;
+
+    <span class="hljs-comment">// Cube</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter side of cube: &quot;</span>;
+    cin &gt;&gt; side;
+    cout &lt;&lt; <span class="hljs-string">&quot;Cube Volume = &quot;</span> &lt;&lt; ns1::<span class="hljs-built_in">volume</span>(side) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Cube Surface Area = &quot;</span> &lt;&lt; ns2::<span class="hljs-built_in">surfaceArea</span>(side) &lt;&lt; endl;
+
+    <span class="hljs-comment">// Cylinder</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter radius and height of cylinder: &quot;</span>;
+    cin &gt;&gt; radius &gt;&gt; height;
+    cout &lt;&lt; <span class="hljs-string">&quot;Cylinder Volume = &quot;</span> &lt;&lt; ns1::<span class="hljs-built_in">volume</span>(radius, height) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Cylinder Surface Area = &quot;</span> &lt;&lt; ns2::<span class="hljs-built_in">surfaceArea</span>(radius, height) &lt;&lt; endl;
+
+    <span class="hljs-comment">// Pyramid</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter base side, height and slant height of pyramid: &quot;</span>;
+    cin &gt;&gt; baseSide &gt;&gt; pyramidHeight &gt;&gt; slantHeight;
+    cout &lt;&lt; <span class="hljs-string">&quot;Pyramid Volume = &quot;</span> &lt;&lt; ns1::<span class="hljs-built_in">volume</span>(baseSide, pyramidHeight, <span class="hljs-literal">true</span>) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Pyramid Surface Area = &quot;</span>
+         &lt;&lt; ns2::<span class="hljs-built_in">surfaceArea</span>(baseSide, slantHeight, <span class="hljs-literal">true</span>) &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-4">Code Explanation</h3>
+<ul>
+<li><code>namespace ns1 { ... }</code> groups all volume functions together so their names don't
+clash with functions elsewhere.</li>
+<li>The three <code>volume()</code> functions have <strong>different parameter lists</strong> (one, two, or three
+parameters) — this is function overloading; the compiler picks the right one based on
+the arguments used at the call site.</li>
+<li>The extra <code>bool isPyramid</code> parameter for the pyramid's volume/surface area is only
+used to give the function a distinct signature from the cylinder version (which also
+takes two doubles).</li>
+<li><code>ns1::volume(side)</code> calls the version of <code>volume</code> defined inside <code>ns1</code> using the scope
+resolution operator <code>::</code>.</li>
+</ul>
+<h3 id="expected-output-4">Expected Output</h3>
+<pre class="hljs"><code><div>Enter side of cube: 3
+Cube Volume = 27
+Cube Surface Area = 54
+Enter radius and height of cylinder: 2 5
+Cylinder Volume = 62.8318
+Cylinder Surface Area = 87.9645
+Enter base side, height and slant height of pyramid: 4 6 5
+Pyramid Volume = 32
+Pyramid Surface Area = 56
+</div></code></pre>
+<h3 id="viva-questions-4">Viva Questions</h3>
+<ol>
+<li><strong>What is function overloading?</strong>
+Defining multiple functions with the same name but different parameter lists
+(number/type of parameters).</li>
+<li><strong>What is a namespace and why use it?</strong>
+A namespace groups related names together to avoid naming conflicts across a large
+program.</li>
+<li><strong>How does the compiler choose which overloaded function to call?</strong>
+By matching the number and types of arguments passed at the call site.</li>
+<li><strong>Can two functions differ only in return type for overloading?</strong>
+No, overloading must differ in the parameter list, not just return type.</li>
+<li><strong>How do you access a function inside a namespace?</strong>
+Using the scope resolution operator, e.g., <code>ns1::volume(x)</code>.</li>
+</ol>
+<h3 id="common-mistakes-4">Common Mistakes</h3>
+<ul>
+<li>Making two overloaded functions with identical parameter lists (compile error).</li>
+<li>Forgetting the <code>::</code> operator when calling a namespaced function.</li>
+<li>Mixing up which formulas belong to volume vs surface area.</li>
+</ul>
+<h3 id="exam-tips-4">Exam Tips</h3>
+<ul>
+<li>List each overloaded signature clearly when asked in viva.</li>
+<li>Remember <code>PI</code> should be declared once, outside the namespaces, so both can use it.</li>
+<li>Practice writing volume/surface-area formulas for cube, cylinder, cone, and pyramid —
+examiners often swap the shapes.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-2--classes-and-objects">Lab 2 — Classes and Objects</h1>
+<h2 id="question-1-1">Question 1</h2>
+<p><strong>Implement a class called <code>Student</code></strong> with data members: name, and an array of IDs of
+borrowed books; and member functions: <code>getName()</code>, <code>setName(string)</code>, <code>issueBook(long)</code>,
+<code>getIssuedBooks()</code>.</p>
+<h3 id="concept-used-5">Concept Used</h3>
+<ul>
+<li>Class and object</li>
+<li>Data members and member functions</li>
+<li>Encapsulation (private data, public interface)</li>
+<li>Arrays as class members</li>
+</ul>
+<h3 id="algorithm-5">Algorithm</h3>
+<ol>
+<li>Declare a class <code>Student</code> with private data members: <code>name</code> (string), <code>bookIDs[]</code>
+(array of long), and <code>bookCount</code> (to track how many books are issued).</li>
+<li>Write <code>setName()</code> and <code>getName()</code> to set/get the student's name.</li>
+<li>Write <code>issueBook(long id)</code> to add a new book ID into the array (if space available).</li>
+<li>Write <code>getIssuedBooks()</code> to display/return all issued book IDs.</li>
+<li>Test everything in <code>main()</code> by creating a <code>Student</code> object.</li>
+</ol>
+<h3 id="complete-c-program-4">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAX_BOOKS = <span class="hljs-number">5</span>;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Student</span> {
+<span class="hljs-keyword">private</span>:
+    string name;
+    <span class="hljs-type">long</span> bookIDs[MAX_BOOKS];   <span class="hljs-comment">// array to store borrowed book IDs</span>
+    <span class="hljs-type">int</span> bookCount;             <span class="hljs-comment">// how many books currently issued</span>
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Constructor initializes values</span>
+    <span class="hljs-built_in">Student</span>() {
+        name = <span class="hljs-string">&quot;&quot;</span>;
+        bookCount = <span class="hljs-number">0</span>;
+    }
+
+    <span class="hljs-comment">// Sets the name of the student</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setName</span><span class="hljs-params">(string studentName)</span> </span>{
+        name = studentName;
+    }
+
+    <span class="hljs-comment">// Returns the name of the student</span>
+    <span class="hljs-function">string <span class="hljs-title">getName</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">return</span> name;
+    }
+
+    <span class="hljs-comment">// Adds a new borrowed book ID to the array</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">issueBook</span><span class="hljs-params">(<span class="hljs-type">long</span> bookID)</span> </span>{
+        <span class="hljs-keyword">if</span> (bookCount &lt; MAX_BOOKS) {
+            bookIDs[bookCount] = bookID;
+            bookCount++;
+        } <span class="hljs-keyword">else</span> {
+            cout &lt;&lt; <span class="hljs-string">&quot;Cannot issue more books. Limit reached!&quot;</span> &lt;&lt; endl;
+        }
+    }
+
+    <span class="hljs-comment">// Displays all the issued book IDs</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">getIssuedBooks</span><span class="hljs-params">()</span> </span>{
+        cout &lt;&lt; <span class="hljs-string">&quot;Books issued to &quot;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;: &quot;</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; bookCount; i++) {
+            cout &lt;&lt; bookIDs[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
+        }
+        cout &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Student s1;
+
+    s<span class="hljs-number">1.</span><span class="hljs-built_in">setName</span>(<span class="hljs-string">&quot;Ram Sharma&quot;</span>);
+    s<span class="hljs-number">1.</span><span class="hljs-built_in">issueBook</span>(<span class="hljs-number">101</span>);
+    s<span class="hljs-number">1.</span><span class="hljs-built_in">issueBook</span>(<span class="hljs-number">205</span>);
+    s<span class="hljs-number">1.</span><span class="hljs-built_in">issueBook</span>(<span class="hljs-number">310</span>);
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Student Name: &quot;</span> &lt;&lt; s<span class="hljs-number">1.</span><span class="hljs-built_in">getName</span>() &lt;&lt; endl;
+    s<span class="hljs-number">1.</span><span class="hljs-built_in">getIssuedBooks</span>();
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-5">Code Explanation</h3>
+<ul>
+<li><code>name</code>, <code>bookIDs[]</code>, and <code>bookCount</code> are declared <code>private</code> so they can only be
+accessed through the public member functions (encapsulation).</li>
+<li>The constructor <code>Student()</code> initializes <code>bookCount</code> to <code>0</code> so the array starts empty.</li>
+<li><code>issueBook()</code> checks if there is space before adding, preventing array overflow.</li>
+<li><code>getIssuedBooks()</code> loops only up to <code>bookCount</code>, printing exactly the books issued so
+far (not the whole array, which may contain garbage in unused slots).</li>
+</ul>
+<h3 id="expected-output-5">Expected Output</h3>
+<pre class="hljs"><code><div>Student Name: Ram Sharma
+Books issued to Ram Sharma: 101 205 310
+</div></code></pre>
+<h3 id="viva-questions-5">Viva Questions</h3>
+<ol>
+<li><strong>What is encapsulation?</strong>
+Wrapping data and functions together and restricting direct access to the data using
+access specifiers like <code>private</code>.</li>
+<li><strong>Why is <code>bookIDs</code> private?</strong>
+To prevent code outside the class from directly modifying the array and possibly
+corrupting data.</li>
+<li><strong>What does the constructor do here?</strong>
+Initializes <code>bookCount</code> to 0 so the object starts in a valid, empty state.</li>
+<li><strong>What happens if <code>issueBook()</code> is called after the array is full?</strong>
+The function prints a message and does not add the book, avoiding array overflow.</li>
+<li><strong>Why use <code>bookCount</code> instead of checking the array size directly?</strong>
+Arrays don't track how many elements are actually &quot;used&quot;; <code>bookCount</code> keeps that
+record manually.</li>
+</ol>
+<h3 id="common-mistakes-5">Common Mistakes</h3>
+<ul>
+<li>Forgetting to initialize <code>bookCount</code> in the constructor (leads to garbage values).</li>
+<li>Not checking array bounds before inserting, causing overflow.</li>
+<li>Making data members <code>public</code> instead of <code>private</code> (breaks encapsulation).</li>
+<li>Forgetting <code>#include &lt;string&gt;</code> when using <code>string</code>.</li>
+</ul>
+<h3 id="exam-tips-5">Exam Tips</h3>
+<ul>
+<li>Always initialize counters/arrays inside the constructor.</li>
+<li>State clearly in viva why data members are private (encapsulation).</li>
+<li>Keep <code>MAX_BOOKS</code> as a named constant instead of a magic number.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-2-1">Question 2</h2>
+<p><strong>A rectangle can be defined by two points. Implement a class <code>Rectangle</code> using the given
+<code>Point</code> class</strong>, with <code>setPoints()</code>, <code>getDimensions()</code>, and <code>perimeter()</code>.</p>
+<h3 id="concept-used-6">Concept Used</h3>
+<ul>
+<li>Class composition (a class containing objects of another class)</li>
+<li>Constructors</li>
+<li>Pass by reference</li>
+<li>Encapsulation</li>
+</ul>
+<h3 id="algorithm-6">Algorithm</h3>
+<ol>
+<li>Use the given <code>Point</code> class (with <code>setCoordinates()</code> and <code>distanceFrom()</code>).</li>
+<li>In <code>Rectangle</code>, store two <code>Point</code> objects: top-left and bottom-right corners.</li>
+<li><code>setPoints()</code> assigns the two corner points.</li>
+<li><code>getDimensions()</code> computes width and height using the coordinates, and returns them
+through reference parameters.</li>
+<li><code>perimeter()</code> uses width and height to calculate <code>2 * (width + height)</code>.</li>
+<li>Test in <code>main()</code> by creating a <code>Rectangle</code>, setting points, and printing results.</li>
+</ol>
+<h3 id="complete-c-program-5">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Given Point class</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span> {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> x;
+    <span class="hljs-type">double</span> y;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Sets the coordinates of the point</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setCoordinates</span><span class="hljs-params">(<span class="hljs-type">double</span> xVal, <span class="hljs-type">double</span> yVal)</span> </span>{
+        x = xVal;
+        y = yVal;
+    }
+    <span class="hljs-comment">// Returns distance between this point and another point</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">distanceFrom</span><span class="hljs-params">(<span class="hljs-type">const</span> Point &amp;anotherPoint)</span> </span>{
+        <span class="hljs-type">double</span> dx = x - anotherPoint.x;
+        <span class="hljs-type">double</span> dy = y - anotherPoint.y;
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>(dx * dx + dy * dy);
+    }
+    <span class="hljs-comment">// Getter functions used internally by Rectangle</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">getX</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> x; }
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">getY</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> y; }
+};
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rectangle</span> {
+<span class="hljs-keyword">private</span>:
+    Point topLeft;
+    Point bottomRight;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Sets the two defining corner points of the rectangle</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setPoints</span><span class="hljs-params">(<span class="hljs-type">const</span> Point &amp;p1, <span class="hljs-type">const</span> Point &amp;p2)</span> </span>{
+        topLeft = p1;
+        bottomRight = p2;
+    }
+
+    <span class="hljs-comment">// Returns width and height through reference parameters</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">getDimensions</span><span class="hljs-params">(<span class="hljs-type">double</span> &amp;width, <span class="hljs-type">double</span> &amp;height)</span> </span>{
+        width = <span class="hljs-built_in">fabs</span>(bottomRight.<span class="hljs-built_in">getX</span>() - topLeft.<span class="hljs-built_in">getX</span>());
+        height = <span class="hljs-built_in">fabs</span>(topLeft.<span class="hljs-built_in">getY</span>() - bottomRight.<span class="hljs-built_in">getY</span>());
+    }
+
+    <span class="hljs-comment">// Calculates and returns the perimeter of the rectangle</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">perimeter</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-type">double</span> width, height;
+        <span class="hljs-built_in">getDimensions</span>(width, height);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * (width + height);
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Point p1, p2;
+    p<span class="hljs-number">1.</span><span class="hljs-built_in">setCoordinates</span>(<span class="hljs-number">0</span>, <span class="hljs-number">5</span>);   <span class="hljs-comment">// top-left</span>
+    p<span class="hljs-number">2.</span><span class="hljs-built_in">setCoordinates</span>(<span class="hljs-number">8</span>, <span class="hljs-number">0</span>);   <span class="hljs-comment">// bottom-right</span>
+
+    Rectangle rect;
+    rect.<span class="hljs-built_in">setPoints</span>(p1, p2);
+
+    <span class="hljs-type">double</span> width, height;
+    rect.<span class="hljs-built_in">getDimensions</span>(width, height);
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Width = &quot;</span> &lt;&lt; width &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Height = &quot;</span> &lt;&lt; height &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Perimeter = &quot;</span> &lt;&lt; rect.<span class="hljs-built_in">perimeter</span>() &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-6">Code Explanation</h3>
+<ul>
+<li><code>Rectangle</code> &quot;has-a&quot; relationship with <code>Point</code> — it stores two <code>Point</code> objects as its
+data members (composition).</li>
+<li><code>setPoints()</code> takes both points by <code>const</code> reference to avoid unnecessary copying and
+accidental modification.</li>
+<li><code>getDimensions()</code> uses <code>fabs()</code> (absolute value for doubles) so width/height are always
+positive regardless of point order.</li>
+<li><code>perimeter()</code> reuses <code>getDimensions()</code> instead of repeating the calculation, following
+good coding practice (DRY — Don't Repeat Yourself).</li>
+</ul>
+<h3 id="expected-output-6">Expected Output</h3>
+<pre class="hljs"><code><div>Width = 8
+Height = 5
+Perimeter = 26
+</div></code></pre>
+<h3 id="viva-questions-6">Viva Questions</h3>
+<ol>
+<li><strong>What is composition in OOP?</strong>
+A design where one class contains objects of another class as its members (&quot;has-a&quot;
+relationship).</li>
+<li><strong>Why pass <code>Point</code> objects by <code>const</code> reference in <code>setPoints()</code>?</strong>
+To avoid copying the object and to guarantee the function won't modify the caller's
+points.</li>
+<li><strong>Why use <code>fabs()</code> instead of a normal subtraction?</strong>
+Because subtracting coordinates could give a negative value depending on point
+order; <code>fabs()</code> ensures a valid positive dimension.</li>
+<li><strong>Could <code>distanceFrom()</code> be used to compute the diagonal of the rectangle?</strong>
+Yes, calling <code>topLeft.distanceFrom(bottomRight)</code> gives the diagonal length.</li>
+<li><strong>Why are <code>getX()</code> and <code>getY()</code> needed in <code>Point</code>?</strong>
+Because <code>x</code> and <code>y</code> are private, so <code>Rectangle</code> needs public getters to read their
+values from outside the <code>Point</code> class.</li>
+</ol>
+<h3 id="common-mistakes-6">Common Mistakes</h3>
+<ul>
+<li>Forgetting <code>const</code> in reference parameters, causing loss of safety.</li>
+<li>Not using <code>fabs()</code> and getting negative width/height.</li>
+<li>Directly accessing <code>p1.x</code> from outside <code>Point</code> (compile error since <code>x</code> is private).</li>
+<li>Confusing width and height formulas.</li>
+</ul>
+<h3 id="exam-tips-6">Exam Tips</h3>
+<ul>
+<li>Remember composition = &quot;class inside a class.&quot;</li>
+<li>Always pass large or class-type parameters by reference for efficiency.</li>
+<li>Reuse existing functions (like <code>getDimensions()</code>) instead of duplicating logic.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-3--constructors-and-destructors">Lab 3 — Constructors and Destructors</h1>
+<h2 id="question-1-2">Question 1</h2>
+<p><strong>Define a class <code>Vector</code> representing a column or row vector with <code>m = 3</code> elements
+(using three member variables, not an array). Implement <code>add(Vector)</code>.</strong></p>
+<h3 id="concept-used-7">Concept Used</h3>
+<ul>
+<li>Constructors (default and parameterized)</li>
+<li>Destructor</li>
+<li>Member functions returning objects</li>
+<li><code>this</code> pointer</li>
+</ul>
+<h3 id="algorithm-7">Algorithm</h3>
+<ol>
+<li>Declare class <code>Vector</code> with three <code>double</code> members (<code>x1, x2, x3</code>) and a <code>bool isRowVector</code> to remember its type.</li>
+<li>Write a default constructor and a parameterized constructor to set values.</li>
+<li>Write a destructor (even if empty) to show proper class structure.</li>
+<li>Write <code>add(Vector v)</code> that returns a new <code>Vector</code> whose elements are the sum of the
+corresponding elements of the calling object and <code>v</code>.</li>
+<li>Test by creating two <code>Vector</code> objects and adding them.</li>
+</ol>
+<h3 id="complete-c-program-6">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Vector</span> {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> x1, x2, x3;   <span class="hljs-comment">// three elements of the vector</span>
+    <span class="hljs-type">bool</span> isRowVector;    <span class="hljs-comment">// true = row vector, false = column vector</span>
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Default constructor</span>
+    <span class="hljs-built_in">Vector</span>() {
+        x1 = x2 = x3 = <span class="hljs-number">0</span>;
+        isRowVector = <span class="hljs-literal">true</span>;
+        cout &lt;&lt; <span class="hljs-string">&quot;Default constructor called&quot;</span> &lt;&lt; endl;
+    }
+
+    <span class="hljs-comment">// Parameterized constructor</span>
+    <span class="hljs-built_in">Vector</span>(<span class="hljs-type">double</span> a, <span class="hljs-type">double</span> b, <span class="hljs-type">double</span> c, <span class="hljs-type">bool</span> rowVector) {
+        x1 = a;
+        x2 = b;
+        x3 = c;
+        isRowVector = rowVector;
+        cout &lt;&lt; <span class="hljs-string">&quot;Parameterized constructor called&quot;</span> &lt;&lt; endl;
+    }
+
+    <span class="hljs-comment">// Destructor</span>
+    ~<span class="hljs-built_in">Vector</span>() {
+        cout &lt;&lt; <span class="hljs-string">&quot;Destructor called&quot;</span> &lt;&lt; endl;
+    }
+
+    <span class="hljs-comment">// Adds the input vector with the calling vector</span>
+    <span class="hljs-function">Vector <span class="hljs-title">add</span><span class="hljs-params">(Vector v)</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>(x1 + v.x1, x2 + v.x2, x3 + v.x3, isRowVector);
+    }
+
+    <span class="hljs-comment">// Displays the vector elements</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">display</span><span class="hljs-params">()</span> </span>{
+        cout &lt;&lt; <span class="hljs-string">&quot;[ &quot;</span> &lt;&lt; x1 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; x2 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; x3 &lt;&lt; <span class="hljs-string">&quot; ]&quot;</span> &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">Vector <span class="hljs-title">a</span><span class="hljs-params">(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-literal">true</span>)</span></span>;
+    <span class="hljs-function">Vector <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-literal">true</span>)</span></span>;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Vector a = &quot;</span>;
+    a.<span class="hljs-built_in">display</span>();
+    cout &lt;&lt; <span class="hljs-string">&quot;Vector b = &quot;</span>;
+    b.<span class="hljs-built_in">display</span>();
+
+    Vector c = a.<span class="hljs-built_in">add</span>(b);
+    cout &lt;&lt; <span class="hljs-string">&quot;Sum (a + b) = &quot;</span>;
+    c.<span class="hljs-built_in">display</span>();
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-7">Code Explanation</h3>
+<ul>
+<li><code>x1, x2, x3</code> store the three elements directly as separate members instead of an
+array, as required by the question.</li>
+<li>Two constructors are provided: a default one (used when no values are given) and a
+parameterized one (used to initialize with specific values) — this is constructor
+overloading.</li>
+<li><code>add()</code> creates and returns a brand-new <code>Vector</code> object using the parameterized
+constructor, leaving the original objects <code>a</code> and <code>b</code> unchanged.</li>
+<li>The destructor simply prints a message here so students can observe when objects go
+out of scope; in real programs it is used to free resources.</li>
+</ul>
+<h3 id="expected-output-7">Expected Output</h3>
+<pre class="hljs"><code><div>Parameterized constructor called
+Parameterized constructor called
+Vector a = [ 1 2 3 ]
+Vector b = [ 4 5 6 ]
+Parameterized constructor called
+Sum (a + b) = [ 5 7 9 ]
+Destructor called
+Destructor called
+Destructor called
+</div></code></pre>
+<h3 id="viva-questions-7">Viva Questions</h3>
+<ol>
+<li><strong>Why are three separate variables used instead of an array?</strong>
+The question specifically asks for member variables (not an array) to demonstrate
+working with individual class data members.</li>
+<li><strong>What is constructor overloading?</strong>
+Having multiple constructors with different parameter lists in the same class.</li>
+<li><strong>When is the destructor called?</strong>
+Automatically, when an object goes out of scope or is explicitly deleted.</li>
+<li><strong>Why does <code>add()</code> return a new <code>Vector</code> instead of modifying <code>x1, x2, x3</code> directly?</strong>
+So that the original vectors remain unchanged — the operation creates a fresh result,
+similar to mathematical vector addition.</li>
+<li><strong>Can a class have more than one constructor?</strong>
+Yes, as long as each has a different parameter list (constructor overloading).</li>
+</ol>
+<h3 id="common-mistakes-7">Common Mistakes</h3>
+<ul>
+<li>Forgetting to write a destructor even when the syllabus explicitly asks for one.</li>
+<li>Not initializing all data members in every constructor.</li>
+<li>Passing <code>Vector</code> by value to <code>add()</code> and being surprised by the extra
+constructor/destructor calls (this is normal — a temporary copy is made).</li>
+</ul>
+<h3 id="exam-tips-7">Exam Tips</h3>
+<ul>
+<li>Always match constructors and destructor as a pair when the question mentions both.</li>
+<li>Mention &quot;constructor initializes, destructor cleans up&quot; clearly in viva.</li>
+<li>Use <code>cout</code> statements inside constructors/destructors during practice to <em>see</em> the
+object lifecycle — but remove them if not asked for in the final output.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-4--operator-overloading">Lab 4 — Operator Overloading</h1>
+<h2 id="question-1-3">Question 1</h2>
+<p><strong>Overload the unary minus operator to negate all elements of the <code>Vector</code>.</strong></p>
+<h3 id="concept-used-8">Concept Used</h3>
+<ul>
+<li>Unary operator overloading</li>
+<li><code>operator</code> keyword</li>
+<li>Returning objects from member functions</li>
+</ul>
+<h3 id="algorithm-8">Algorithm</h3>
+<ol>
+<li>Reuse the <code>Vector</code> class with three members <code>x1, x2, x3</code>.</li>
+<li>Overload <code>operator-</code> with <strong>no parameters</strong> (unary version) inside the class.</li>
+<li>Inside the operator function, create and return a new <code>Vector</code> with all elements
+negated.</li>
+<li>Test by creating a vector and printing its negation.</li>
+</ol>
+<h3 id="complete-c-program-7">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Vector</span> {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> x1, x2, x3;
+    <span class="hljs-type">bool</span> isRowVector;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Vector</span>() {
+        x1 = x2 = x3 = <span class="hljs-number">0</span>;
+        isRowVector = <span class="hljs-literal">true</span>;
+    }
+
+    <span class="hljs-built_in">Vector</span>(<span class="hljs-type">double</span> a, <span class="hljs-type">double</span> b, <span class="hljs-type">double</span> c, <span class="hljs-type">bool</span> rowVector) {
+        x1 = a;
+        x2 = b;
+        x3 = c;
+        isRowVector = rowVector;
+    }
+
+    <span class="hljs-comment">// Unary minus operator - negates all elements</span>
+    Vector <span class="hljs-keyword">operator</span>-() {
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>(-x1, -x2, -x3, isRowVector);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">display</span><span class="hljs-params">()</span> </span>{
+        cout &lt;&lt; <span class="hljs-string">&quot;[ &quot;</span> &lt;&lt; x1 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; x2 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; x3 &lt;&lt; <span class="hljs-string">&quot; ]&quot;</span> &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">Vector <span class="hljs-title">a</span><span class="hljs-params">(<span class="hljs-number">2</span>, <span class="hljs-number">-5</span>, <span class="hljs-number">6</span>, <span class="hljs-literal">true</span>)</span></span>;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Vector a = &quot;</span>;
+    a.<span class="hljs-built_in">display</span>();
+
+    Vector negA = -a;   <span class="hljs-comment">// calls operator-()</span>
+
+    cout &lt;&lt; <span class="hljs-string">&quot;-a = &quot;</span>;
+    negA.<span class="hljs-built_in">display</span>();
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-8">Code Explanation</h3>
+<ul>
+<li><code>Vector operator-()</code> overloads the unary minus (<code>-</code>) so that writing <code>-a</code> calls this
+function on object <code>a</code>.</li>
+<li>Since it takes <strong>no parameters</strong>, the compiler knows this is the unary (not binary)
+version of <code>-</code>.</li>
+<li>Inside, a new <code>Vector</code> is constructed and returned with each element negated
+(<code>-x1, -x2, -x3</code>), leaving the original object <code>a</code> unchanged.</li>
+</ul>
+<h3 id="expected-output-8">Expected Output</h3>
+<pre class="hljs"><code><div>Vector a = [ 2 -5 6 ]
+-a = [ -2 5 -6 ]
+</div></code></pre>
+<h3 id="viva-questions-8">Viva Questions</h3>
+<ol>
+<li><strong>How does the compiler know <code>operator-()</code> is unary and not binary?</strong>
+By the number of parameters: zero parameters (as a member function) means unary;
+one parameter means binary.</li>
+<li><strong>What is operator overloading?</strong>
+Giving extra meaning to existing operators so they work with user-defined types.</li>
+<li><strong>Does unary minus modify the original object?</strong>
+No, in this implementation it returns a <strong>new</strong> object; the original stays
+unchanged.</li>
+<li><strong>Can all operators be overloaded in C++?</strong>
+No — a few like <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code> and <code>sizeof</code> cannot be overloaded.</li>
+<li><strong>Why is <code>operator-()</code> written inside the class?</strong>
+Because unary operators are conveniently overloaded as member functions, where the
+single operand is the calling object (<code>this</code>).</li>
+</ol>
+<h3 id="common-mistakes-8">Common Mistakes</h3>
+<ul>
+<li>Adding a parameter by mistake, which would make it binary subtraction instead of
+unary minus.</li>
+<li>Forgetting to return a new object (accidentally modifying the original).</li>
+<li>Not marking the function name exactly as <code>operator-</code>.</li>
+</ul>
+<h3 id="exam-tips-8">Exam Tips</h3>
+<ul>
+<li>Say clearly: &quot;unary operator overloaded as a member function has zero parameters.&quot;</li>
+<li>Remember the general syntax: <code>ReturnType operator&lt;symbol&gt;(parameters) { ... }</code>.</li>
+<li>Practice both prefix operators (<code>-a</code>) and highlight that this does not change <code>a</code>
+itself unless explicitly written to do so.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-2-2">Question 2</h2>
+<p><strong>In the same <code>Vector</code> class, overload: <code>+</code>, <code>-</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>+=</code>, <code>==</code>, <code>&gt;</code>.</strong></p>
+<h3 id="concept-used-9">Concept Used</h3>
+<ul>
+<li>Binary operator overloading (member and non-member/friend functions)</li>
+<li>Overloading stream insertion/extraction (<code>&lt;&lt;</code>, <code>&gt;&gt;</code>)</li>
+<li>Compound assignment operator overloading</li>
+<li>Relational operator overloading</li>
+</ul>
+<h3 id="algorithm-9">Algorithm</h3>
+<ol>
+<li>Keep an <code>isRowVector</code> flag; disallow mixing row and column vectors for <code>+</code> and <code>-</code>.</li>
+<li>Overload <code>operator+</code> and <code>operator-</code> as member functions taking one <code>Vector</code>
+parameter, returning a new <code>Vector</code>.</li>
+<li>Overload <code>operator+=</code> as a member function that modifies the calling object directly
+and returns a reference to it.</li>
+<li>Overload <code>operator==</code> to compare all three elements and the vector type.</li>
+<li>Overload <code>operator&gt;</code> to check if every element of the calling object is greater than
+the corresponding element of the other vector.</li>
+<li>Overload <code>operator&lt;&lt;</code> and <code>operator&gt;&gt;</code> as <strong>non-member (friend) functions</strong> because
+the left-hand operand is a stream (<code>ostream</code>/<code>istream</code>), not a <code>Vector</code>.</li>
+<li>Test all operators in <code>main()</code>.</li>
+</ol>
+<h3 id="complete-c-program-8">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Vector</span> {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> x1, x2, x3;
+    <span class="hljs-type">bool</span> isRowVector;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Vector</span>() {
+        x1 = x2 = x3 = <span class="hljs-number">0</span>;
+        isRowVector = <span class="hljs-literal">true</span>;
+    }
+
+    <span class="hljs-built_in">Vector</span>(<span class="hljs-type">double</span> a, <span class="hljs-type">double</span> b, <span class="hljs-type">double</span> c, <span class="hljs-type">bool</span> rowVector) {
+        x1 = a;
+        x2 = b;
+        x3 = c;
+        isRowVector = rowVector;
+    }
+
+    <span class="hljs-comment">// Addition of two vectors of the same type</span>
+    Vector <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> Vector &amp;v) {
+        <span class="hljs-keyword">if</span> (isRowVector != v.isRowVector) {
+            cout &lt;&lt; <span class="hljs-string">&quot;Error: cannot add row and column vectors!&quot;</span> &lt;&lt; endl;
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>();
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>(x1 + v.x1, x2 + v.x2, x3 + v.x3, isRowVector);
+    }
+
+    <span class="hljs-comment">// Subtraction of two vectors of the same type</span>
+    Vector <span class="hljs-keyword">operator</span>-(<span class="hljs-type">const</span> Vector &amp;v) {
+        <span class="hljs-keyword">if</span> (isRowVector != v.isRowVector) {
+            cout &lt;&lt; <span class="hljs-string">&quot;Error: cannot subtract row and column vectors!&quot;</span> &lt;&lt; endl;
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>();
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">Vector</span>(x1 - v.x1, x2 - v.x2, x3 - v.x3, isRowVector);
+    }
+
+    <span class="hljs-comment">// Compound addition: modifies the calling object itself</span>
+    Vector&amp; <span class="hljs-keyword">operator</span>+=(<span class="hljs-type">const</span> Vector &amp;v) {
+        x1 += v.x1;
+        x2 += v.x2;
+        x3 += v.x3;
+        <span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>;
+    }
+
+    <span class="hljs-comment">// Equality check: same elements and same vector type</span>
+    <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span>==(<span class="hljs-type">const</span> Vector &amp;v) {
+        <span class="hljs-built_in">return</span> (x1 == v.x1 &amp;&amp; x2 == v.x2 &amp;&amp; x3 == v.x3 &amp;&amp;
+                isRowVector == v.isRowVector);
+    }
+
+    <span class="hljs-comment">// Greater-than: true only if every element is greater</span>
+    <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span>&gt;(<span class="hljs-type">const</span> Vector &amp;v) {
+        <span class="hljs-keyword">return</span> (x1 &gt; v.x1 &amp;&amp; x2 &gt; v.x2 &amp;&amp; x3 &gt; v.x3);
+    }
+
+    <span class="hljs-comment">// Friend functions can access private members directly</span>
+    <span class="hljs-keyword">friend</span> ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(ostream &amp;out, <span class="hljs-type">const</span> Vector &amp;v);
+    <span class="hljs-keyword">friend</span> istream&amp; <span class="hljs-keyword">operator</span>&gt;&gt;(istream &amp;in, Vector &amp;v);
+};
+
+<span class="hljs-comment">// Stream insertion operator - lets us &quot;cout &lt;&lt; vectorObject&quot;</span>
+ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(ostream &amp;out, <span class="hljs-type">const</span> Vector &amp;v) {
+    out &lt;&lt; <span class="hljs-string">&quot;[ &quot;</span> &lt;&lt; v.x1 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; v.x2 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; v.x3 &lt;&lt; <span class="hljs-string">&quot; ]&quot;</span>;
+    <span class="hljs-keyword">return</span> out;
+}
+
+<span class="hljs-comment">// Stream extraction operator - lets us &quot;cin &gt;&gt; vectorObject&quot;</span>
+istream&amp; <span class="hljs-keyword">operator</span>&gt;&gt;(istream &amp;in, Vector &amp;v) {
+    cout &lt;&lt; <span class="hljs-string">&quot;Enter three elements: &quot;</span>;
+    in &gt;&gt; v.x1 &gt;&gt; v.x2 &gt;&gt; v.x3;
+    <span class="hljs-keyword">return</span> in;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">Vector <span class="hljs-title">a</span><span class="hljs-params">(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-literal">true</span>)</span></span>;
+    <span class="hljs-function">Vector <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-literal">true</span>)</span></span>;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;a = &quot;</span> &lt;&lt; a &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;b = &quot;</span> &lt;&lt; b &lt;&lt; endl;
+
+    Vector sum = a + b;
+    cout &lt;&lt; <span class="hljs-string">&quot;a + b = &quot;</span> &lt;&lt; sum &lt;&lt; endl;
+
+    Vector diff = a - b;
+    cout &lt;&lt; <span class="hljs-string">&quot;a - b = &quot;</span> &lt;&lt; diff &lt;&lt; endl;
+
+    a += b;
+    cout &lt;&lt; <span class="hljs-string">&quot;After a += b, a = &quot;</span> &lt;&lt; a &lt;&lt; endl;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;a == b ? &quot;</span> &lt;&lt; (a == b) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;b &gt; a ? &quot;</span> &lt;&lt; (b &gt; a) &lt;&lt; endl;
+
+    Vector c;
+    cin &gt;&gt; c;
+    cout &lt;&lt; <span class="hljs-string">&quot;You entered c = &quot;</span> &lt;&lt; c &lt;&lt; endl;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-9">Code Explanation</h3>
+<ul>
+<li><code>operator+</code>, <code>operator-</code> and <code>operator+=</code> are member functions with one parameter
+(the right-hand side); the left-hand side is always the calling object (<code>this</code>).</li>
+<li><code>operator+=</code> returns <code>*this</code> <strong>by reference</strong> so it can be chained like a normal
+compound assignment and modifies the original object in-place (unlike <code>+</code>, which
+creates a new object).</li>
+<li><code>operator==</code> and <code>operator&gt;</code> return <code>bool</code>, allowing them to be used directly inside
+<code>if</code> conditions.</li>
+<li><code>operator&lt;&lt;</code> and <code>operator&gt;&gt;</code> <strong>cannot</strong> be member functions here because the
+left-hand operand must be the stream object (<code>cout</code>/<code>cin</code>), not a <code>Vector</code> — so they
+are declared as <code>friend</code> functions, which lets them access the private members <code>x1, x2, x3</code> directly.</li>
+</ul>
+<h3 id="expected-output-9">Expected Output</h3>
+<pre class="hljs"><code><div>a = [ 1 2 3 ]
+b = [ 4 5 1 ]
+a + b = [ 5 7 4 ]
+a - b = [ -3 -3 2 ]
+After a += b, a = [ 5 7 4 ]
+a == b ? 0
+b &gt; a ? 0
+Enter three elements: 1 2 3
+You entered c = [ 1 2 3 ]
+</div></code></pre>
+<h3 id="viva-questions-9">Viva Questions</h3>
+<ol>
+<li><strong>Why must <code>operator&lt;&lt;</code> be a friend/non-member function?</strong>
+Because the left operand of <code>&lt;&lt;</code> is <code>ostream</code> (like <code>cout</code>), not a <code>Vector</code>, so it
+cannot be a member of the <code>Vector</code> class.</li>
+<li><strong>What is a friend function?</strong>
+A non-member function that is given permission to access a class's private members.</li>
+<li><strong>Why does <code>operator+=</code> return <code>Vector&amp;</code> instead of <code>Vector</code>?</strong>
+To allow chaining (<code>a += b += c</code>) and to avoid making an unnecessary copy, matching
+how built-in compound operators behave.</li>
+<li><strong>What is the difference between <code>operator+</code> and <code>operator+=</code>?</strong>
+<code>operator+</code> returns a new object without modifying the operands; <code>operator+=</code>
+modifies the calling object directly.</li>
+<li><strong>Why check <code>isRowVector</code> before adding two vectors?</strong>
+Because mathematically, adding a row vector and a column vector directly is not
+valid; the check enforces this rule.</li>
+</ol>
+<h3 id="common-mistakes-9">Common Mistakes</h3>
+<ul>
+<li>Making <code>operator&lt;&lt;</code>/<code>operator&gt;&gt;</code> member functions by mistake (compiler error).</li>
+<li>Forgetting <code>const</code> on the reference parameter of comparison operators.</li>
+<li>Returning <code>Vector</code> instead of <code>Vector&amp;</code> from <code>operator+=</code>.</li>
+<li>Forgetting to declare <code>friend</code> functions inside the class before defining them
+outside.</li>
+</ul>
+<h3 id="exam-tips-9">Exam Tips</h3>
+<ul>
+<li>Remember the rule: <em>if the left operand is not an object of your class, overload as a
+friend/non-member function</em> (classic case: <code>&lt;&lt;</code> and <code>&gt;&gt;</code>).</li>
+<li><code>+=</code>, <code>-=</code>, etc. should modify and return <code>*this</code> by reference.</li>
+<li>Practice writing the friend declaration and the external definition together; students
+often forget one of the two.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-5--inheritance">Lab 5 — Inheritance</h1>
+<h2 id="question-1-4">Question 1</h2>
+<p><strong>Create a class <code>Polygon</code></strong> with <code>numberOfSides</code>, <code>centroid</code> (a <code>Point</code>), <code>display()</code>,
+and <code>move()</code>. Derive <code>Triangle</code> and <code>Rectangle</code> from it.</p>
+<h3 id="concept-used-10">Concept Used</h3>
+<ul>
+<li>Inheritance (base class and derived class)</li>
+<li>Constructors in derived classes</li>
+<li>Function overriding</li>
+<li>Access specifiers (<code>protected</code>)</li>
+</ul>
+<h3 id="algorithm-10">Algorithm</h3>
+<ol>
+<li>Define <code>Point</code> class with basic coordinate storage (as before).</li>
+<li>Define base class <code>Polygon</code> with <code>numberOfSides</code> and <code>centroid</code> as <code>protected</code>
+members (so derived classes can access them directly).</li>
+<li>Write <code>display()</code> to print common polygon info, and <code>move()</code> to shift the centroid
+to a new location.</li>
+<li>Derive <code>Triangle</code> from <code>Polygon</code>, adding a <code>base</code> and <code>height</code>.</li>
+<li>Derive <code>Rectangle</code> from <code>Polygon</code>, adding <code>length</code> and <code>width</code>.</li>
+<li>Each derived class overrides <code>display()</code> to also show its extra data, and calls the
+base class version using <code>Polygon::display()</code>.</li>
+<li>Test everything by creating <code>Triangle</code> and <code>Rectangle</code> objects.</li>
+</ol>
+<h3 id="complete-c-program-9">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Simple Point class used for the centroid</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">double</span> x, y;
+
+    <span class="hljs-built_in">Point</span>(<span class="hljs-type">double</span> xVal = <span class="hljs-number">0</span>, <span class="hljs-type">double</span> yVal = <span class="hljs-number">0</span>) {
+        x = xVal;
+        y = yVal;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setCoordinates</span><span class="hljs-params">(<span class="hljs-type">double</span> xVal, <span class="hljs-type">double</span> yVal)</span> </span>{
+        x = xVal;
+        y = yVal;
+    }
+};
+
+<span class="hljs-comment">// Base class Polygon</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Polygon</span> {
+<span class="hljs-keyword">protected</span>:
+    <span class="hljs-type">int</span> numberOfSides;
+    Point centroid;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Constructor initializes values</span>
+    <span class="hljs-built_in">Polygon</span>(<span class="hljs-type">int</span> sides, Point c) {
+        numberOfSides = sides;
+        centroid = c;
+    }
+
+    <span class="hljs-comment">// Displays basic polygon information</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">display</span><span class="hljs-params">()</span> </span>{
+        cout &lt;&lt; <span class="hljs-string">&quot;Number of sides: &quot;</span> &lt;&lt; numberOfSides &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;Centroid: (&quot;</span> &lt;&lt; centroid.x &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; centroid.y &lt;&lt; <span class="hljs-string">&quot;)&quot;</span> &lt;&lt; endl;
+    }
+
+    <span class="hljs-comment">// Moves the polygon&#x27;s centroid to a new location</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">move</span><span class="hljs-params">(<span class="hljs-type">double</span> newX, <span class="hljs-type">double</span> newY)</span> </span>{
+        centroid.<span class="hljs-built_in">setCoordinates</span>(newX, newY);
+        cout &lt;&lt; <span class="hljs-string">&quot;Polygon moved to new centroid location.&quot;</span> &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-comment">// Derived class Triangle</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Triangle</span> : <span class="hljs-keyword">public</span> Polygon {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> base;
+    <span class="hljs-type">double</span> height;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Calls Polygon&#x27;s constructor with numberOfSides = 3</span>
+    <span class="hljs-built_in">Triangle</span>(Point c, <span class="hljs-type">double</span> b, <span class="hljs-type">double</span> h) : <span class="hljs-built_in">Polygon</span>(<span class="hljs-number">3</span>, c) {
+        base = b;
+        height = h;
+    }
+
+    <span class="hljs-comment">// Overrides display to also show triangle-specific data</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">display</span><span class="hljs-params">()</span> </span>{
+        Polygon::<span class="hljs-built_in">display</span>();   <span class="hljs-comment">// reuse base class display</span>
+        cout &lt;&lt; <span class="hljs-string">&quot;Base = &quot;</span> &lt;&lt; base &lt;&lt; <span class="hljs-string">&quot;, Height = &quot;</span> &lt;&lt; height &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;Area = &quot;</span> &lt;&lt; (<span class="hljs-number">0.5</span> * base * height) &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-comment">// Derived class Rectangle</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rectangle</span> : <span class="hljs-keyword">public</span> Polygon {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> length;
+    <span class="hljs-type">double</span> width;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Calls Polygon&#x27;s constructor with numberOfSides = 4</span>
+    <span class="hljs-built_in">Rectangle</span>(Point c, <span class="hljs-type">double</span> l, <span class="hljs-type">double</span> w) : <span class="hljs-built_in">Polygon</span>(<span class="hljs-number">4</span>, c) {
+        length = l;
+        width = w;
+    }
+
+    <span class="hljs-comment">// Overrides display to also show rectangle-specific data</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">display</span><span class="hljs-params">()</span> </span>{
+        Polygon::<span class="hljs-built_in">display</span>();
+        cout &lt;&lt; <span class="hljs-string">&quot;Length = &quot;</span> &lt;&lt; length &lt;&lt; <span class="hljs-string">&quot;, Width = &quot;</span> &lt;&lt; width &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;Area = &quot;</span> &lt;&lt; (length * width) &lt;&lt; endl;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">Point <span class="hljs-title">p1</span><span class="hljs-params">(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)</span></span>;
+    <span class="hljs-function">Triangle <span class="hljs-title">t</span><span class="hljs-params">(p1, <span class="hljs-number">6</span>, <span class="hljs-number">4</span>)</span></span>;
+    cout &lt;&lt; <span class="hljs-string">&quot;--- Triangle ---&quot;</span> &lt;&lt; endl;
+    t.<span class="hljs-built_in">display</span>();
+    t.<span class="hljs-built_in">move</span>(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>);
+    t.<span class="hljs-built_in">display</span>();
+
+    <span class="hljs-function">Point <span class="hljs-title">p2</span><span class="hljs-params">(<span class="hljs-number">5</span>, <span class="hljs-number">5</span>)</span></span>;
+    <span class="hljs-function">Rectangle <span class="hljs-title">r</span><span class="hljs-params">(p2, <span class="hljs-number">8</span>, <span class="hljs-number">3</span>)</span></span>;
+    cout &lt;&lt; <span class="hljs-string">&quot;\n--- Rectangle ---&quot;</span> &lt;&lt; endl;
+    r.<span class="hljs-built_in">display</span>();
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-10">Code Explanation</h3>
+<ul>
+<li><code>class Triangle : public Polygon</code> means <code>Triangle</code> <strong>is-a</strong> <code>Polygon</code> and publicly
+inherits its members, so <code>Triangle</code> automatically gets <code>numberOfSides</code>, <code>centroid</code>,
+<code>display()</code>, and <code>move()</code>.</li>
+<li><code>numberOfSides</code> and <code>centroid</code> are <code>protected</code> (not <code>private</code>) so that derived classes
+like <code>Triangle</code> and <code>Rectangle</code> can use them directly, while still being hidden from
+code outside the class hierarchy.</li>
+<li><code>Triangle(Point c, double b, double h) : Polygon(3, c)</code> calls the base class
+constructor first (using the initializer list) before running the derived class's own
+constructor body — this is required because <code>Polygon</code> has no default constructor.</li>
+<li><code>Polygon::display()</code> inside the derived <code>display()</code> calls the base version explicitly,
+avoiding duplicate code while still adding shape-specific output.</li>
+</ul>
+<h3 id="expected-output-10">Expected Output</h3>
+<pre class="hljs"><code><div>--- Triangle ---
+Number of sides: 3
+Centroid: (0, 0)
+Base = 6, Height = 4
+Area = 12
+Polygon moved to new centroid location.
+Number of sides: 3
+Centroid: (2, 2)
+Base = 6, Height = 4
+Area = 12
+
+--- Rectangle ---
+Number of sides: 4
+Centroid: (5, 5)
+Length = 8, Width = 3
+Area = 24
+</div></code></pre>
+<h3 id="viva-questions-10">Viva Questions</h3>
+<ol>
+<li><strong>What is inheritance?</strong>
+A mechanism where a derived class acquires the properties and behavior of a base
+class.</li>
+<li><strong>Why use <code>protected</code> instead of <code>private</code> for <code>numberOfSides</code> and <code>centroid</code>?</strong>
+<code>protected</code> allows derived classes to access these members directly, while <code>private</code>
+would block even the derived classes.</li>
+<li><strong>Why is <code>Polygon::display()</code> called instead of rewriting the same lines?</strong>
+To reuse existing code (avoid duplication) and to keep the base class as the single
+place where common polygon info is displayed.</li>
+<li><strong>What happens if the base class has no default constructor?</strong>
+The derived class <strong>must</strong> explicitly call a base constructor in its initializer
+list, or the code will not compile.</li>
+<li><strong>What is meant by &quot;is-a&quot; relationship in inheritance?</strong>
+It means a derived object can be treated as an object of its base class — e.g., a
+<code>Triangle</code> is-a <code>Polygon</code>.</li>
+</ol>
+<h3 id="common-mistakes-10">Common Mistakes</h3>
+<ul>
+<li>Forgetting to call the base class constructor explicitly when it has no default
+constructor.</li>
+<li>Making base-class members <code>private</code>, blocking derived class access.</li>
+<li>Re-declaring <code>display()</code> in the derived class without calling <code>Polygon::display()</code>,
+causing loss of common information.</li>
+<li>Confusing &quot;is-a&quot; (inheritance) with &quot;has-a&quot; (composition, as seen in Lab 2).</li>
+</ul>
+<h3 id="exam-tips-10">Exam Tips</h3>
+<ul>
+<li>Always write the base class constructor call in the initializer list, e.g.
+<code>: Polygon(3, c)</code>.</li>
+<li>Use <code>protected</code> for members that derived classes need to access directly.</li>
+<li>When overriding a function, consider calling <code>BaseClass::function()</code> first to avoid
+duplicating logic.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-6--abstractinterface-classes-and-exception-handling">Lab 6 — Abstract/Interface Classes and Exception Handling</h1>
+<h2 id="question-1-5">Question 1</h2>
+<p><strong>Implement a FIFO <code>Queue</code> using an interface class <code>IQueue</code> (pure virtual functions:
+<code>insert</code>, <code>remove</code>, <code>front</code>, <code>rear</code>) and a derived class <code>ArrayQueue</code> that stores data in
+an array. Throw exceptions when the queue is full/empty.</strong></p>
+<h3 id="concept-used-11">Concept Used</h3>
+<ul>
+<li>Interface class (class with only pure virtual functions)</li>
+<li>Pure virtual functions and abstract classes</li>
+<li>Inheritance</li>
+<li>Exception handling (<code>try</code>, <code>catch</code>, <code>throw</code>)</li>
+</ul>
+<h3 id="algorithm-11">Algorithm</h3>
+<ol>
+<li>Define an interface class <code>IQueue</code> with pure virtual functions: <code>insert(int)</code>,
+<code>remove()</code>, <code>front()</code>, <code>rear()</code>.</li>
+<li>Define <code>ArrayQueue</code>, inheriting from <code>IQueue</code>, that stores elements in a fixed-size
+array with <code>frontIndex</code>, <code>rearIndex</code>, and <code>count</code>.</li>
+<li><code>insert()</code> throws an exception (using <code>throw</code>) if the queue is full.</li>
+<li><code>remove()</code>, <code>front()</code>, and <code>rear()</code> throw an exception if the queue is empty.</li>
+<li>In <code>main()</code>, use <code>try</code>/<code>catch</code> blocks to safely call these functions and handle
+exceptions gracefully.</li>
+</ol>
+<h3 id="complete-c-program-10">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span>   <span class="hljs-comment">// for standard exception classes</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAX_SIZE = <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">// Interface class - only pure virtual functions, no data members</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">IQueue</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> value)</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">int</span> <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">int</span> <span class="hljs-title">front</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">int</span> <span class="hljs-title">rear</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">IQueue</span>() {}   <span class="hljs-comment">// virtual destructor for safe cleanup</span>
+};
+
+<span class="hljs-comment">// ArrayQueue implements IQueue using a plain array</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArrayQueue</span> : <span class="hljs-keyword">public</span> IQueue {
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">int</span> data[MAX_SIZE];
+    <span class="hljs-type">int</span> frontIndex;
+    <span class="hljs-type">int</span> rearIndex;
+    <span class="hljs-type">int</span> count;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Constructor initializes an empty queue</span>
+    <span class="hljs-built_in">ArrayQueue</span>() {
+        frontIndex = <span class="hljs-number">0</span>;
+        rearIndex = <span class="hljs-number">-1</span>;
+        count = <span class="hljs-number">0</span>;
+    }
+
+    <span class="hljs-comment">// Inserts an element; throws exception if queue is full</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-keyword">if</span> (count == MAX_SIZE) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">overflow_error</span>(<span class="hljs-string">&quot;Queue is full! Cannot insert.&quot;</span>);
+        }
+        rearIndex = (rearIndex + <span class="hljs-number">1</span>) % MAX_SIZE;
+        data[rearIndex] = value;
+        count++;
+    }
+
+    <span class="hljs-comment">// Removes and returns the first inserted element</span>
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! Cannot remove.&quot;</span>);
+        }
+        <span class="hljs-type">int</span> value = data[frontIndex];
+        frontIndex = (frontIndex + <span class="hljs-number">1</span>) % MAX_SIZE;
+        count--;
+        <span class="hljs-keyword">return</span> value;
+    }
+
+    <span class="hljs-comment">// Returns the first element without removing it</span>
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">front</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! No front element.&quot;</span>);
+        }
+        <span class="hljs-keyword">return</span> data[frontIndex];
+    }
+
+    <span class="hljs-comment">// Returns the last inserted element without removing it</span>
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rear</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! No rear element.&quot;</span>);
+        }
+        <span class="hljs-keyword">return</span> data[rearIndex];
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ArrayQueue q;
+
+    <span class="hljs-keyword">try</span> {
+        q.<span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);
+        q.<span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);
+        q.<span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);
+
+        cout &lt;&lt; <span class="hljs-string">&quot;Front = &quot;</span> &lt;&lt; q.<span class="hljs-built_in">front</span>() &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;Rear = &quot;</span> &lt;&lt; q.<span class="hljs-built_in">rear</span>() &lt;&lt; endl;
+
+        cout &lt;&lt; <span class="hljs-string">&quot;Removed = &quot;</span> &lt;&lt; q.<span class="hljs-built_in">remove</span>() &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;Front after removal = &quot;</span> &lt;&lt; q.<span class="hljs-built_in">front</span>() &lt;&lt; endl;
+
+        <span class="hljs-comment">// Force an underflow error</span>
+        q.<span class="hljs-built_in">remove</span>();
+        q.<span class="hljs-built_in">remove</span>();   <span class="hljs-comment">// queue now empty</span>
+        q.<span class="hljs-built_in">remove</span>();   <span class="hljs-comment">// this will throw an exception</span>
+
+    } <span class="hljs-built_in">catch</span> (underflow_error &amp;e) {
+        cout &lt;&lt; <span class="hljs-string">&quot;Exception caught: &quot;</span> &lt;&lt; e.<span class="hljs-built_in">what</span>() &lt;&lt; endl;
+    } <span class="hljs-built_in">catch</span> (overflow_error &amp;e) {
+        cout &lt;&lt; <span class="hljs-string">&quot;Exception caught: &quot;</span> &lt;&lt; e.<span class="hljs-built_in">what</span>() &lt;&lt; endl;
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-11">Code Explanation</h3>
+<ul>
+<li><code>class IQueue</code> has functions declared as <code>= 0</code> (pure virtual), making it an
+<strong>abstract/interface class</strong> — it cannot be instantiated directly and only defines
+<em>what</em> operations must exist, not <em>how</em>.</li>
+<li><code>class ArrayQueue : public IQueue</code> provides the actual implementation of every pure
+virtual function; if even one were missing, <code>ArrayQueue</code> would also become abstract.</li>
+<li><code>frontIndex</code> and <code>rearIndex</code> use <code>% MAX_SIZE</code> (modulo) so the array behaves like a
+circular queue, reusing empty slots instead of wasting space.</li>
+<li><code>throw overflow_error(...)</code> and <code>throw underflow_error(...)</code> raise standard exceptions
+(from <code>&lt;stdexcept&gt;</code>) with a descriptive message when the queue is full or empty.</li>
+<li>The <code>try</code> block in <code>main()</code> calls the queue operations; if any throws, control jumps
+immediately to the matching <code>catch</code> block instead of crashing the program.</li>
+</ul>
+<h3 id="expected-output-11">Expected Output</h3>
+<pre class="hljs"><code><div>Front = 10
+Rear = 30
+Removed = 10
+Front after removal = 20
+Exception caught: Queue is empty! Cannot remove.
+</div></code></pre>
+<h3 id="viva-questions-11">Viva Questions</h3>
+<ol>
+<li><strong>What is an interface class in C++?</strong>
+A class containing only pure virtual functions (no implementation), used purely to
+define a contract that derived classes must follow.</li>
+<li><strong>What is a pure virtual function?</strong>
+A virtual function declared with <code>= 0</code>, forcing derived classes to provide their own
+implementation.</li>
+<li><strong>Why does <code>IQueue</code> need a virtual destructor?</strong>
+To ensure that when a derived object is deleted through a base class pointer, the
+derived class's destructor also runs correctly.</li>
+<li><strong>What is the difference between <code>overflow_error</code> and <code>underflow_error</code>?</strong>
+Both are standard exception classes from <code>&lt;stdexcept&gt;</code>; <code>overflow_error</code> is used
+when a structure exceeds capacity, <code>underflow_error</code> when an operation is attempted
+on an empty structure.</li>
+<li><strong>Why use a circular array (<code>% MAX_SIZE</code>) instead of a plain array?</strong>
+So the queue can reuse freed space at the front after elements are removed, instead
+of running out of room even when logically empty slots exist.</li>
+</ol>
+<h3 id="common-mistakes-11">Common Mistakes</h3>
+<ul>
+<li>Forgetting <code>= 0</code> on interface functions, making <code>IQueue</code> a normal (non-abstract) class.</li>
+<li>Not implementing all pure virtual functions in <code>ArrayQueue</code> (keeps it abstract,
+causing a compile error when creating objects).</li>
+<li>Forgetting the virtual destructor in the interface class.</li>
+<li>Not wrapping risky calls inside a <code>try</code> block, so exceptions crash the program.</li>
+</ul>
+<h3 id="exam-tips-11">Exam Tips</h3>
+<ul>
+<li>Say clearly: &quot;an abstract class has at least one pure virtual function and cannot be
+instantiated.&quot;</li>
+<li>Always give the interface class a <code>virtual</code> destructor.</li>
+<li>Practice writing <code>try { ... } catch (ExceptionType &amp;e) { ... }</code> syntax exactly —
+examiners check this closely.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="lab-7--templates">Lab 7 — Templates</h1>
+<h2 id="question-1-6">Question 1</h2>
+<p><strong>Implement bubble sort algorithm using function templates.</strong></p>
+<h3 id="concept-used-12">Concept Used</h3>
+<ul>
+<li>Function templates (generic programming)</li>
+<li>Bubble sort algorithm</li>
+<li>Arrays</li>
+</ul>
+<h3 id="algorithm-12">Algorithm</h3>
+<ol>
+<li>Write a function template <code>bubbleSort</code> that works for any data type <code>T</code>.</li>
+<li>Use nested loops: outer loop for passes, inner loop for adjacent comparisons.</li>
+<li>Compare each pair of adjacent elements; swap if they are in the wrong order.</li>
+<li>Repeat until the array is fully sorted (largest elements &quot;bubble&quot; to the end).</li>
+<li>Test the template with both <code>int</code> and <code>double</code> arrays.</li>
+</ol>
+<h3 id="complete-c-program-11">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Generic bubble sort function template</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bubbleSort</span><span class="hljs-params">(T arr[], <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-comment">// Bubble sort outer loop - number of passes</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n - <span class="hljs-number">1</span>; i++) {
+        <span class="hljs-comment">// Compare adjacent elements</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n - i - <span class="hljs-number">1</span>; j++) {
+            <span class="hljs-keyword">if</span> (arr[j] &gt; arr[j + <span class="hljs-number">1</span>]) {
+                <span class="hljs-comment">// Swap if required</span>
+                T temp = arr[j];
+                arr[j] = arr[j + <span class="hljs-number">1</span>];
+                arr[j + <span class="hljs-number">1</span>] = temp;
+            }
+        }
+    }
+}
+
+<span class="hljs-comment">// Generic function to print an array</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printArray</span><span class="hljs-params">(T arr[], <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
+    }
+    cout &lt;&lt; endl;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> intArr[] = {<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">9</span>, <span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>};
+    <span class="hljs-type">int</span> n1 = <span class="hljs-number">6</span>;
+
+    <span class="hljs-type">double</span> doubleArr[] = {<span class="hljs-number">3.3</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">2.2</span>, <span class="hljs-number">0.5</span>};
+    <span class="hljs-type">int</span> n2 = <span class="hljs-number">4</span>;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;Before sorting (int): &quot;</span>;
+    <span class="hljs-built_in">printArray</span>(intArr, n1);
+    <span class="hljs-built_in">bubbleSort</span>(intArr, n1);
+    cout &lt;&lt; <span class="hljs-string">&quot;After sorting (int): &quot;</span>;
+    <span class="hljs-built_in">printArray</span>(intArr, n1);
+
+    cout &lt;&lt; <span class="hljs-string">&quot;\nBefore sorting (double): &quot;</span>;
+    <span class="hljs-built_in">printArray</span>(doubleArr, n2);
+    <span class="hljs-built_in">bubbleSort</span>(doubleArr, n2);
+    cout &lt;&lt; <span class="hljs-string">&quot;After sorting (double): &quot;</span>;
+    <span class="hljs-built_in">printArray</span>(doubleArr, n2);
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-12">Code Explanation</h3>
+<ul>
+<li><code>template &lt;typename T&gt;</code> tells the compiler to generate a version of <code>bubbleSort</code> for
+whatever type <code>T</code> is used at the call site (here, <code>int</code> and <code>double</code>), avoiding
+writing the same sort function twice.</li>
+<li>The outer loop runs <code>n-1</code> passes; after each pass, the largest remaining unsorted
+element is guaranteed to be in its correct position at the end.</li>
+<li>The inner loop compares <code>arr[j]</code> and <code>arr[j+1]</code>, swapping them if out of order — this
+is the core bubble sort step.</li>
+<li><code>printArray</code> is also templated so it can print arrays of any type without rewriting
+it.</li>
+</ul>
+<h3 id="expected-output-12">Expected Output</h3>
+<pre class="hljs"><code><div>Before sorting (int): 5 2 9 1 5 6
+After sorting (int): 1 2 5 5 6 9
+
+Before sorting (double): 3.3 1.1 2.2 0.5
+After sorting (double): 0.5 1.1 2.2 3.3
+</div></code></pre>
+<h3 id="viva-questions-12">Viva Questions</h3>
+<ol>
+<li><strong>What is a function template?</strong>
+A blueprint that lets the compiler generate a function for any data type, avoiding
+code duplication.</li>
+<li><strong>What is the time complexity of bubble sort?</strong>
+O(n²) in the worst and average case, O(n) in the best case (already sorted, with an
+optimized version).</li>
+<li><strong>Why does the inner loop use <code>n - i - 1</code> as its limit?</strong>
+Because after each outer pass, the last <code>i</code> elements are already sorted and don't
+need to be compared again.</li>
+<li><strong>Is bubble sort stable?</strong>
+Yes, it does not change the relative order of equal elements.</li>
+<li><strong>How does the compiler know which type <code>T</code> should be when calling <code>bubbleSort</code>?</strong>
+It deduces <code>T</code> automatically from the type of the argument passed (template argument
+deduction).</li>
+</ol>
+<h3 id="common-mistakes-12">Common Mistakes</h3>
+<ul>
+<li>Writing <code>template &lt;typename T&gt;</code> but forgetting to use <code>T</code> consistently inside the
+function.</li>
+<li>Off-by-one errors in the loop bounds (<code>n-1</code>, <code>n-i-1</code>).</li>
+<li>Forgetting to pass array size <code>n</code> along with the array (arrays don't know their own
+size once passed to a function).</li>
+</ul>
+<h3 id="exam-tips-12">Exam Tips</h3>
+<ul>
+<li>Memorize the exact bubble sort double-loop structure; it is extremely common in exams.</li>
+<li>Say &quot;T is deduced automatically&quot; when asked how templates know the type.</li>
+<li>Mention bubble sort's O(n²) complexity — a very common follow-up viva question.</li>
+</ul>
+<p>\newpage</p>
+<h2 id="question-2-3">Question 2</h2>
+<p><strong>Convert <code>IQueue</code> and <code>ArrayQueue</code> (from Lab 6) into generic (template) classes.</strong></p>
+<h3 id="concept-used-13">Concept Used</h3>
+<ul>
+<li>Class templates</li>
+<li>Interface class combined with templates</li>
+<li>Exception handling with generics</li>
+</ul>
+<h3 id="algorithm-13">Algorithm</h3>
+<ol>
+<li>Convert <code>IQueue</code> into a class template <code>IQueue&lt;T&gt;</code> with pure virtual functions
+operating on type <code>T</code> instead of <code>int</code>.</li>
+<li>Convert <code>ArrayQueue</code> into <code>ArrayQueue&lt;T&gt; : public IQueue&lt;T&gt;</code>, using an array of type
+<code>T</code> internally.</li>
+<li>Keep the same circular-queue logic and exception throwing as Lab 6.</li>
+<li>In <code>main()</code>, create queues of different types (e.g., <code>ArrayQueue&lt;int&gt;</code>,
+<code>ArrayQueue&lt;string&gt;</code>) to prove the class is generic.</li>
+</ol>
+<h3 id="complete-c-program-12">Complete C++ Program</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAX_SIZE = <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">// Generic interface class</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">IQueue</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(T value)</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">front</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">rear</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">IQueue</span>() {}
+};
+
+<span class="hljs-comment">// Generic ArrayQueue implementing IQueue&lt;T&gt;</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArrayQueue</span> : <span class="hljs-keyword">public</span> IQueue&lt;T&gt; {
+<span class="hljs-keyword">private</span>:
+    T data[MAX_SIZE];
+    <span class="hljs-type">int</span> frontIndex;
+    <span class="hljs-type">int</span> rearIndex;
+    <span class="hljs-type">int</span> count;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">ArrayQueue</span>() {
+        frontIndex = <span class="hljs-number">0</span>;
+        rearIndex = <span class="hljs-number">-1</span>;
+        count = <span class="hljs-number">0</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(T value)</span> </span>{
+        <span class="hljs-keyword">if</span> (count == MAX_SIZE) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">overflow_error</span>(<span class="hljs-string">&quot;Queue is full! Cannot insert.&quot;</span>);
+        }
+        rearIndex = (rearIndex + <span class="hljs-number">1</span>) % MAX_SIZE;
+        data[rearIndex] = value;
+        count++;
+    }
+
+    <span class="hljs-function">T <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! Cannot remove.&quot;</span>);
+        }
+        T value = data[frontIndex];
+        frontIndex = (frontIndex + <span class="hljs-number">1</span>) % MAX_SIZE;
+        count--;
+        <span class="hljs-keyword">return</span> value;
+    }
+
+    <span class="hljs-function">T <span class="hljs-title">front</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! No front element.&quot;</span>);
+        }
+        <span class="hljs-keyword">return</span> data[frontIndex];
+    }
+
+    <span class="hljs-function">T <span class="hljs-title">rear</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Queue is empty! No rear element.&quot;</span>);
+        }
+        <span class="hljs-keyword">return</span> data[rearIndex];
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">// Queue of integers</span>
+    ArrayQueue&lt;<span class="hljs-type">int</span>&gt; intQueue;
+    intQueue.<span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);
+    intQueue.<span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);
+    cout &lt;&lt; <span class="hljs-string">&quot;Int Queue front = &quot;</span> &lt;&lt; intQueue.<span class="hljs-built_in">front</span>() &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;Int Queue removed = &quot;</span> &lt;&lt; intQueue.<span class="hljs-built_in">remove</span>() &lt;&lt; endl;
+
+    <span class="hljs-comment">// Queue of strings - same class, different type</span>
+    ArrayQueue&lt;string&gt; stringQueue;
+    stringQueue.<span class="hljs-built_in">insert</span>(<span class="hljs-string">&quot;Ram&quot;</span>);
+    stringQueue.<span class="hljs-built_in">insert</span>(<span class="hljs-string">&quot;Sita&quot;</span>);
+    cout &lt;&lt; <span class="hljs-string">&quot;String Queue front = &quot;</span> &lt;&lt; stringQueue.<span class="hljs-built_in">front</span>() &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;String Queue removed = &quot;</span> &lt;&lt; stringQueue.<span class="hljs-built_in">remove</span>() &lt;&lt; endl;
+
+    <span class="hljs-keyword">try</span> {
+        ArrayQueue&lt;<span class="hljs-type">int</span>&gt; emptyQueue;
+        emptyQueue.<span class="hljs-built_in">remove</span>();   <span class="hljs-comment">// should throw</span>
+    } <span class="hljs-built_in">catch</span> (underflow_error &amp;e) {
+        cout &lt;&lt; <span class="hljs-string">&quot;Exception caught: &quot;</span> &lt;&lt; e.<span class="hljs-built_in">what</span>() &lt;&lt; endl;
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+<h3 id="code-explanation-13">Code Explanation</h3>
+<ul>
+<li><code>template &lt;typename T&gt; class IQueue { ... }</code> turns the interface into a generic
+contract — any type <code>T</code> can now be used, not just <code>int</code>.</li>
+<li><code>class ArrayQueue : public IQueue&lt;T&gt;</code> must also be declared as a template and must
+explicitly inherit from <code>IQueue&lt;T&gt;</code> (with the same <code>T</code>), keeping the interface
+relationship intact for every type.</li>
+<li>The internal array <code>T data[MAX_SIZE];</code> now stores elements of whatever type <code>T</code> is
+chosen at instantiation (<code>int</code>, <code>string</code>, etc.).</li>
+<li>Exception throwing logic (<code>overflow_error</code>, <code>underflow_error</code>) is unchanged — it does
+not depend on the type <code>T</code>, only on <code>count</code>.</li>
+<li><code>ArrayQueue&lt;int&gt;</code> and <code>ArrayQueue&lt;string&gt;</code> in <code>main()</code> show the same class working
+with two completely different data types, proving the conversion succeeded.</li>
+</ul>
+<h3 id="expected-output-13">Expected Output</h3>
+<pre class="hljs"><code><div>Int Queue front = 10
+Int Queue removed = 10
+String Queue front = Ram
+String Queue removed = Ram
+Exception caught: Queue is empty! Cannot remove.
+</div></code></pre>
+<h3 id="viva-questions-13">Viva Questions</h3>
+<ol>
+<li><strong>What is a class template?</strong>
+A blueprint for a class that works with a generic type <code>T</code>, with actual classes
+generated when the template is instantiated with a specific type (e.g.
+<code>ArrayQueue&lt;int&gt;</code>).</li>
+<li><strong>Why must <code>ArrayQueue</code> also be written as <code>template &lt;typename T&gt;</code>?</strong>
+Because it inherits from <code>IQueue&lt;T&gt;</code> and stores data of type <code>T</code>; without being a
+template itself, it could not support multiple types.</li>
+<li><strong>Does exception handling logic change when converting to templates?</strong>
+No — the exception logic only depends on <code>count</code>, not on the data type, so it works
+the same for any <code>T</code>.</li>
+<li><strong>Can you instantiate <code>IQueue&lt;T&gt;</code> directly?</strong>
+No, because it is still an abstract/interface class (contains pure virtual
+functions), regardless of being a template.</li>
+<li><strong>What is the syntax to inherit from a class template?</strong>
+<code>class Derived : public Base&lt;T&gt; { ... }</code>, where the derived class must also usually
+be templated on the same <code>T</code>.</li>
+</ol>
+<h3 id="common-mistakes-13">Common Mistakes</h3>
+<ul>
+<li>Forgetting to write <code>template &lt;typename T&gt;</code> above <strong>both</strong> the class declaration and
+before member function definitions if defined outside the class.</li>
+<li>Writing <code>class ArrayQueue : public IQueue</code> without the <code>&lt;T&gt;</code> (compile error).</li>
+<li>Mixing up the template parameter name across classes (should be consistent, e.g.
+always <code>T</code>).</li>
+</ul>
+<h3 id="exam-tips-13">Exam Tips</h3>
+<ul>
+<li>Converting a normal class to a class template is mostly &quot;find and replace <code>int</code> with
+<code>T</code>&quot;, plus adding <code>template &lt;typename T&gt;</code> before the class and inheritance line.</li>
+<li>Remember: interface + template = still needs all pure virtual functions implemented
+in the derived template class.</li>
+<li>Test with at least two different types in <code>main()</code> to prove genericity, as shown
+above.</li>
+</ul>
+<p>\newpage</p>
+<h1 id="last-minute-revision">Last Minute Revision</h1>
+<h2 id="1-constructor-syntax">1. Constructor Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">ClassName</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">ClassName</span>() { }                      <span class="hljs-comment">// default constructor</span>
+    <span class="hljs-built_in">ClassName</span>(<span class="hljs-type">int</span> x) { }                 <span class="hljs-comment">// parameterized constructor</span>
+    <span class="hljs-built_in">ClassName</span>(<span class="hljs-type">const</span> ClassName &amp;obj) { }  <span class="hljs-comment">// copy constructor</span>
+};
+</div></code></pre>
+<h2 id="2-destructor-syntax">2. Destructor Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">ClassName</span> {
+<span class="hljs-keyword">public</span>:
+    ~<span class="hljs-built_in">ClassName</span>() { }   <span class="hljs-comment">// destructor - no parameters, no return type, one per class</span>
+};
+</div></code></pre>
+<h2 id="3-function-overloading-syntax">3. Function Overloading Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{ }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">(<span class="hljs-type">double</span> x)</span> </span>{ }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{ }
+<span class="hljs-comment">// Same name, different parameter list (number/type)</span>
+</div></code></pre>
+<h2 id="4-operator-overloading-syntax">4. Operator Overloading Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-comment">// Member function (unary)</span>
+ReturnType <span class="hljs-keyword">operator</span>-() { }
+
+<span class="hljs-comment">// Member function (binary) - left operand is *this</span>
+ReturnType <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> ClassName &amp;obj) { }
+
+<span class="hljs-comment">// Non-member / friend function (needed when left operand isn&#x27;t your class)</span>
+<span class="hljs-keyword">friend</span> ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(ostream &amp;out, <span class="hljs-type">const</span> ClassName &amp;obj);
+<span class="hljs-keyword">friend</span> istream&amp; <span class="hljs-keyword">operator</span>&gt;&gt;(istream &amp;in, ClassName &amp;obj);
+</div></code></pre>
+<h2 id="5-inheritance-syntax">5. Inheritance Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">Base</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">()</span> </span>{ }
+};
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Derived</span> : <span class="hljs-keyword">public</span> Base {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Derived</span>() : <span class="hljs-built_in">Base</span>() { }   <span class="hljs-comment">// call base constructor if needed</span>
+};
+</div></code></pre>
+<h2 id="6-virtual-function-syntax">6. Virtual Function Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">Base</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">()</span> </span>{ cout &lt;&lt; <span class="hljs-string">&quot;Base&quot;</span>; }   <span class="hljs-comment">// can be overridden</span>
+};
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Derived</span> : <span class="hljs-keyword">public</span> Base {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">()</span> <span class="hljs-keyword">override</span> </span>{ cout &lt;&lt; <span class="hljs-string">&quot;Derived&quot;</span>; }
+};
+</div></code></pre>
+<h2 id="7-pure-virtual-function-syntax">7. Pure Virtual Function Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">AbstractBase</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">show</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;   <span class="hljs-comment">// pure virtual - makes class abstract</span>
+};
+</div></code></pre>
+<h2 id="8-interface-class-syntax">8. Interface Class Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">class</span> <span class="hljs-title class_">IShape</span> {              <span class="hljs-comment">// only pure virtual functions</span>
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">double</span> <span class="hljs-title">area</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">double</span> <span class="hljs-title">perimeter</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">IShape</span>() { }   <span class="hljs-comment">// always give a virtual destructor</span>
+};
+</div></code></pre>
+<h2 id="9-exception-handling-syntax">9. Exception Handling Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">if</span> (error condition)
+        <span class="hljs-keyword">throw</span> <span class="hljs-built_in">runtime_error</span>(<span class="hljs-string">&quot;Something went wrong&quot;</span>);
+}
+<span class="hljs-built_in">catch</span> (runtime_error &amp;e) {
+    cout &lt;&lt; e.<span class="hljs-built_in">what</span>();
+}
+<span class="hljs-built_in">catch</span> (...) {           <span class="hljs-comment">// catches any exception type</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Unknown error&quot;</span>;
+}
+</div></code></pre>
+<h2 id="10-template-syntax">10. Template Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-comment">// Function template</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function">T <span class="hljs-title">maxValue</span><span class="hljs-params">(T a, T b)</span> </span>{
+    <span class="hljs-keyword">return</span> (a &gt; b) ? a : b;
+}
+
+<span class="hljs-comment">// Class template</span>
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Box</span> {
+    T value;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Box</span>(T v) : <span class="hljs-built_in">value</span>(v) { }
+    <span class="hljs-function">T <span class="hljs-title">getValue</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> value; }
+};
+</div></code></pre>
+<h2 id="11-bubble-sort-template-syntax">11. Bubble Sort Template Syntax</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bubbleSort</span><span class="hljs-params">(T arr[], <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n - <span class="hljs-number">1</span>; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n - i - <span class="hljs-number">1</span>; j++)
+            <span class="hljs-keyword">if</span> (arr[j] &gt; arr[j + <span class="hljs-number">1</span>])
+                <span class="hljs-built_in">swap</span>(arr[j], arr[j + <span class="hljs-number">1</span>]);
+}
+</div></code></pre>
+<h2 id="12-queue-interface--template-syntax-skeleton">12. Queue (Interface + Template) Syntax Skeleton</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">IQueue</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(T value)</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">front</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> T <span class="hljs-title">rear</span><span class="hljs-params">()</span> </span>= <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">IQueue</span>() { }
+};
+
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArrayQueue</span> : <span class="hljs-keyword">public</span> IQueue&lt;T&gt; {
+    T data[<span class="hljs-number">100</span>];
+    <span class="hljs-type">int</span> frontIndex, rearIndex, count;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">ArrayQueue</span>() : <span class="hljs-built_in">frontIndex</span>(<span class="hljs-number">0</span>), <span class="hljs-built_in">rearIndex</span>(<span class="hljs-number">-1</span>), <span class="hljs-built_in">count</span>(<span class="hljs-number">0</span>) { }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(T value)</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">100</span>) <span class="hljs-keyword">throw</span> <span class="hljs-built_in">overflow_error</span>(<span class="hljs-string">&quot;Full&quot;</span>);
+        rearIndex = (rearIndex + <span class="hljs-number">1</span>) % <span class="hljs-number">100</span>;
+        data[rearIndex] = value;
+        count++;
+    }
+    <span class="hljs-function">T <span class="hljs-title">remove</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">if</span> (count == <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-built_in">underflow_error</span>(<span class="hljs-string">&quot;Empty&quot;</span>);
+        T val = data[frontIndex];
+        frontIndex = (frontIndex + <span class="hljs-number">1</span>) % <span class="hljs-number">100</span>;
+        count--;
+        <span class="hljs-keyword">return</span> val;
+    }
+};
+</div></code></pre>
+<h2 id="13-common-viva-definitions">13. Common Viva Definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class</td>
+<td>A user-defined blueprint/type combining data and functions</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>An instance of a class</td>
+</tr>
+<tr>
+<td>Encapsulation</td>
+<td>Wrapping data and functions, restricting direct access</td>
+</tr>
+<tr>
+<td>Abstraction</td>
+<td>Hiding implementation details, showing only essential features</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>A class acquiring properties/behavior of another class</td>
+</tr>
+<tr>
+<td>Polymorphism</td>
+<td>One interface, many implementations (overloading/overriding)</td>
+</tr>
+<tr>
+<td>Constructor</td>
+<td>Special function called automatically when an object is created</td>
+</tr>
+<tr>
+<td>Destructor</td>
+<td>Special function called automatically when an object is destroyed</td>
+</tr>
+<tr>
+<td>Virtual function</td>
+<td>A function that can be overridden and resolved at runtime</td>
+</tr>
+<tr>
+<td>Pure virtual function</td>
+<td>Virtual function with <code>= 0</code>, no body, makes class abstract</td>
+</tr>
+<tr>
+<td>Abstract class</td>
+<td>A class with at least one pure virtual function</td>
+</tr>
+<tr>
+<td>Interface class</td>
+<td>An abstract class with only pure virtual functions</td>
+</tr>
+<tr>
+<td>Friend function</td>
+<td>A non-member function allowed to access private members</td>
+</tr>
+<tr>
+<td>Template</td>
+<td>A generic blueprint for functions/classes that work with any type</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>A runtime error condition handled using <code>try</code>/<code>catch</code>/<code>throw</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-frequently-asked-examiner-questions">14. Frequently Asked Examiner Questions</h2>
+<ol>
+<li>What is the difference between structure and class in C++? <em>(default access:
+<code>struct</code> is <code>public</code>, <code>class</code> is <code>private</code>)</em></li>
+<li>Why can't constructors be virtual, but destructors can/should be?</li>
+<li>What is the difference between overloading and overriding?</li>
+<li>What is the diamond problem in multiple inheritance?</li>
+<li>Why should base class destructors be virtual?</li>
+<li>What is the difference between <code>throw</code> and <code>throws</code>? <em>(C++ only has <code>throw</code>; <code>throws</code>
+is Java)</em></li>
+<li>What is the difference between compile-time and run-time polymorphism?</li>
+<li>Can a constructor call another constructor of the same class? <em>(constructor
+delegation, C++11 onward)</em></li>
+<li>What happens if an exception is thrown but not caught?</li>
+<li>Why are template definitions usually kept in header files?</li>
+</ol>
+<h2 id="15-most-common-mistakes-in-lab-exams">15. Most Common Mistakes in Lab Exams</h2>
+<ul>
+<li>Forgetting semicolons after class definitions (<code>};</code>).</li>
+<li>Mixing up <code>.</code> and <code>-&gt;</code> when working with pointers to objects.</li>
+<li>Not initializing all data members in every constructor.</li>
+<li>Making data members <code>public</code> when the question implies encapsulation.</li>
+<li>Forgetting <code>return 0;</code> at the end of <code>main()</code>.</li>
+<li>Passing large objects by value instead of by reference.</li>
+<li>Forgetting <code>const</code> on parameters/functions that should not modify data.</li>
+<li>Not matching every <code>new</code> with a <code>delete</code> when dynamic memory is used.</li>
+<li>Declaring a pure virtual function but forgetting to implement it in the derived class.</li>
+<li>Writing <code>template</code> above the class but forgetting it above out-of-class function
+definitions.</li>
+</ul>
+<h2 id="16-important-compiler-errors-and-their-fixes">16. Important Compiler Errors and Their Fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expected ';' before ...</code></td>
+<td>Missing semicolon (often after a class <code>}</code>)</td>
+<td>Add the missing <code>;</code></td>
+</tr>
+<tr>
+<td><code>'x' was not declared in this scope</code></td>
+<td>Variable used before declaration, or wrong scope</td>
+<td>Declare the variable first, check spelling</td>
+</tr>
+<tr>
+<td><code>cannot declare variable to be of abstract type</code></td>
+<td>Trying to create an object of a class with unimplemented pure virtual functions</td>
+<td>Implement all pure virtual functions in the derived class</td>
+</tr>
+<tr>
+<td><code>no matching function for call to ...</code></td>
+<td>Wrong number/type of arguments passed</td>
+<td>Check function signature and overloads</td>
+</tr>
+<tr>
+<td><code>passing 'const X' as 'this' argument discards qualifiers</code></td>
+<td>Calling a non-const member function on a <code>const</code> object/reference</td>
+<td>Mark the member function <code>const</code> if it doesn't modify data</td>
+</tr>
+<tr>
+<td><code>redefinition of ...</code></td>
+<td>Same function/class defined more than once (often missing header guards)</td>
+<td>Add <code>#ifndef/#define/#endif</code> or <code>#pragma once</code></td>
+</tr>
+<tr>
+<td><code>undefined reference to ...</code></td>
+<td>Function declared but not defined, or not linked</td>
+<td>Provide the function definition; check template code is visible to the linker</td>
+</tr>
+<tr>
+<td><code>'T' does not name a type</code></td>
+<td>Using template parameter before declaring <code>template&lt;typename T&gt;</code></td>
+<td>Add the <code>template&lt;typename T&gt;</code> line right above</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-one-page-night-before-exam-cheat-sheet">17. One-Page &quot;Night Before Exam&quot; Cheat Sheet</h2>
+<p><strong>Lab 1 — Basics</strong>: <code>cin</code>/<code>cout</code> for I/O · references (<code>int &amp;x</code>) for swap without
+pointers · <code>ptr == &amp;a</code> but <code>&amp;ptr != &amp;a</code> · arrays for storing multiple values, loop for
+mean/std-dev · <code>namespace ns1 { }</code> + <code>ns1::function()</code> for grouping overloaded
+functions.</p>
+<p><strong>Lab 2 — Classes</strong>: Keep data <code>private</code>, expose via public getters/setters
+(encapsulation) · composition = a class storing objects of another class (<code>Rectangle</code>
+has two <code>Point</code>s) · always initialize members in the constructor.</p>
+<p><strong>Lab 3 — Constructors/Destructors</strong>: Default + parameterized constructor =
+overloading · destructor always has <code>~ClassName()</code>, no parameters, no return type ·
+member functions can return brand-new objects (<code>add()</code> returns a new <code>Vector</code>).</p>
+<p><strong>Lab 4 — Operator Overloading</strong>: Unary operator = 0 parameters as member function ·
+binary operator = 1 parameter as member function · <code>&lt;&lt;</code>/<code>&gt;&gt;</code> must be <code>friend</code>
+(non-member) because the stream is the left operand · <code>+=</code> should return <code>*this</code> by
+reference and modify the object directly.</p>
+<p><strong>Lab 5 — Inheritance</strong>: <code>class Derived : public Base</code> · use <code>protected</code> for members
+derived classes need · call base constructor in the initializer list:
+<code>Derived(...) : Base(...) { }</code> · reuse base functions with <code>Base::function()</code>.</p>
+<p><strong>Lab 6 — Interface &amp; Exceptions</strong>: Pure virtual = <code>virtual void f() = 0;</code> · interface
+class = only pure virtual functions + virtual destructor · always wrap risky calls in
+<code>try { } catch (ExceptionType &amp;e) { }</code> · <code>throw</code> custom or standard
+(<code>overflow_error</code>/<code>underflow_error</code>) exceptions with a message.</p>
+<p><strong>Lab 7 — Templates</strong>: <code>template &lt;typename T&gt;</code> before function or class · bubble sort:
+outer loop passes, inner loop compares/swaps adjacent elements, <code>n-i-1</code> as inner bound
+· template classes inheriting from template interfaces must repeat <code>&lt;T&gt;</code> everywhere
+(<code>class ArrayQueue : public IQueue&lt;T&gt;</code>).</p>
+<p><strong>General reminders</strong>: initialize every member, mark non-modifying functions/parameters
+<code>const</code>, prefer references for object parameters, always pair <code>new</code> with <code>delete</code>, end
+<code>main()</code> with <code>return 0;</code>, and read the question twice before coding — most marks are
+lost to missed requirements, not syntax errors.</p>
+
+</body>
+</html>

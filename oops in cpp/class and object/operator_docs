@@ -1,0 +1,518 @@
+This is a **high-retention summary sheet** for **Operator Overloading in C++**. It contains the concepts that are most frequently asked in university exams, interviews, and coding tests.
+
+---
+
+# 📌 OPERATOR OVERLOADING – SUMMARY SHEET
+
+## 1. Definition ⭐⭐⭐⭐⭐
+
+> **Operator Overloading** is the process of giving a new meaning to an existing C++ operator when it is used with **user-defined objects (classes)**.
+
+✔ We **do not create new operators**.
+✔ We only redefine the behavior of existing ones.
+
+Example:
+
+```cpp
+Complex c3 = c1 + c2;
+```
+
+---
+
+# 2. Why do we use it? ⭐⭐⭐⭐⭐
+
+Without operator overloading:
+
+```cpp
+Complex c3 = c1.add(c2);
+```
+
+With operator overloading:
+
+```cpp
+Complex c3 = c1 + c2;
+```
+
+Advantages:
+
+* More readable
+* More natural syntax
+* Easier to maintain
+* Similar to built-in data types
+
+---
+
+# 3. Basic Syntax ⭐⭐⭐⭐⭐
+
+```cpp
+return_type operator symbol(parameter)
+{
+    // logic
+}
+```
+
+Example:
+
+```cpp
+Complex operator+(const Complex &obj)
+{
+    Complex temp;
+    temp.real = real + obj.real;
+    temp.imaginary = imaginary + obj.imaginary;
+    return temp;
+}
+```
+
+---
+
+# 4. Compiler Translation ⭐⭐⭐⭐⭐
+
+Remember these conversions:
+
+```cpp
+c1 + c2
+```
+
+↓
+
+```cpp
+c1.operator+(c2);
+```
+
+```cpp
+c1 - c2
+```
+
+↓
+
+```cpp
+c1.operator-(c2);
+```
+
+```cpp
+c1 * c2
+```
+
+↓
+
+```cpp
+c1.operator*(c2);
+```
+
+⭐ **Exam Trick:** Always imagine the compiler converting operators into function calls.
+
+---
+
+# 5. Meaning of `this` ⭐⭐⭐⭐⭐
+
+Inside
+
+```cpp
+c1 + c2
+```
+
+```
+this → c1
+obj  → c2
+```
+
+Example:
+
+```cpp
+temp.real = real + obj.real;
+```
+
+means
+
+```cpp
+temp.real = this->real + obj.real;
+```
+
+---
+
+# 6. Member Function Structure ⭐⭐⭐⭐
+
+```cpp
+class Complex
+{
+public:
+
+Complex operator+(const Complex &obj)
+{
+    Complex temp;
+
+    temp.real = real + obj.real;
+    temp.imaginary = imaginary + obj.imaginary;
+
+    return temp;
+}
+};
+```
+
+---
+
+# 7. Mathematical Formulas ⭐⭐⭐⭐⭐
+
+Addition
+
+```
+(a+bi)+(c+di)
+
+Real = a+c
+
+Imaginary = b+d
+```
+
+Subtraction
+
+```
+(a+bi)-(c+di)
+
+Real = a-c
+
+Imaginary = b-d
+```
+
+Multiplication
+
+```
+(a+bi)(c+di)
+
+Real = ac−bd
+
+Imaginary = ad+bc
+```
+
+---
+
+# 8. Why use `const Complex &obj`? ⭐⭐⭐⭐
+
+```cpp
+Complex operator+(const Complex &obj)
+```
+
+Benefits:
+
+✔ No object copying
+✔ Faster
+✔ Prevents modification
+
+Avoid:
+
+```cpp
+Complex operator+(Complex obj)
+```
+
+because it creates an unnecessary copy.
+
+---
+
+# 9. Return Type ⭐⭐⭐⭐⭐
+
+Correct
+
+```cpp
+return temp;
+```
+
+Wrong
+
+```cpp
+Complex& operator+()
+{
+    Complex temp;
+    return temp;
+}
+```
+
+❌ Never return a reference to a local variable.
+
+---
+
+# 10. Operators That Cannot Be Overloaded ⭐⭐⭐⭐
+
+```
+::
+.
+.*
+?:
+sizeof
+typeid
+```
+
+Remember these for exams.
+
+---
+
+# 11. Operator Overloading Rules ⭐⭐⭐⭐
+
+✅ At least one operand must be a user-defined object.
+
+❌ You cannot overload operators for only built-in types.
+
+Wrong:
+
+```cpp
+5 + 10
+```
+
+cannot be redefined.
+
+---
+
+# 12. Member vs Friend Function ⭐⭐⭐⭐
+
+Member Function
+
+```cpp
+c1 + c2
+```
+
+↓
+
+```cpp
+c1.operator+(c2);
+```
+
+Friend Function
+
+```cpp
+operator+(c1,c2);
+```
+
+---
+
+# 13. Prefix vs Postfix ⭐⭐⭐⭐
+
+Prefix
+
+```cpp
+++c;
+```
+
+↓
+
+```cpp
+operator++();
+```
+
+Postfix
+
+```cpp
+c++;
+```
+
+↓
+
+```cpp
+operator++(int);
+```
+
+The `int` parameter is a dummy to distinguish postfix.
+
+---
+
+# 14. Commonly Overloaded Operators ⭐⭐⭐
+
+```
++
+-
+*
+/
+%
+==
+!=
+<
+>
+<=
+>=
+[]
+()
+++
+--
+<<
+>>
+=
+```
+
+---
+
+# 15. Frequently Asked Interview Question ⭐⭐⭐⭐⭐
+
+**Q:** Why can't we overload `.`?
+
+Answer:
+
+The dot operator (`.`) is fundamental to member access and is resolved by the compiler before any user-defined operator overloading can take place.
+
+---
+
+# 🚨 Most Common Mistakes (Very Important)
+
+### ❌ Mistake 1
+
+```cpp
+temp.real = real * obj.real;
+temp.imaginary = imaginary * obj.imaginary;
+```
+
+Wrong for complex multiplication.
+
+✔ Use
+
+```cpp
+temp.real = real*obj.real - imaginary*obj.imaginary;
+temp.imaginary = real*obj.imaginary + imaginary*obj.real;
+```
+
+---
+
+### ❌ Mistake 2
+
+Forgetting
+
+```cpp
+return temp;
+```
+
+---
+
+### ❌ Mistake 3
+
+Passing by value
+
+```cpp
+Complex operator+(Complex obj)
+```
+
+✔ Better
+
+```cpp
+Complex operator+(const Complex &obj)
+```
+
+---
+
+### ❌ Mistake 4
+
+Returning a local variable by reference
+
+```cpp
+Complex& operator+()
+{
+    Complex temp;
+    return temp;
+}
+```
+
+Never do this.
+
+---
+
+### ❌ Mistake 5
+
+Thinking operator overloading creates new operators.
+
+It **only changes the behavior** of existing operators.
+
+---
+
+### ❌ Mistake 6
+
+Confusing `this` and `obj`
+
+For
+
+```cpp
+c1 + c2
+```
+
+```
+this → c1
+
+obj → c2
+```
+
+---
+
+### ❌ Mistake 7
+
+Writing
+
+```cpp
+age = age;
+```
+
+inside a constructor.
+
+Use
+
+```cpp
+this->age = age;
+```
+
+when parameter and member names are the same.
+
+---
+
+### ❌ Mistake 8
+
+Thinking operator precedence changes.
+
+It doesn't.
+
+```
+*
+```
+
+still has higher precedence than
+
+```
++
+```
+
+---
+
+### ❌ Mistake 9
+
+Trying to overload non-overloadable operators
+
+```
+::
+.
+.*
+?:
+sizeof
+```
+
+Impossible.
+
+---
+
+### ❌ Mistake 10
+
+Forgetting that private members of another object of the **same class** are accessible.
+
+Inside a member function:
+
+```cpp
+temp.real = real + obj.real;
+```
+
+is perfectly valid.
+
+---
+
+# 🎯 10 Golden Rules to Remember
+
+1. Operator overloading works only for **user-defined types**.
+2. It **does not create new operators**.
+3. `c1 + c2` → `c1.operator+(c2)`.
+4. `this` points to the **left-hand object**.
+5. Pass objects as **`const &`**.
+6. Return objects **by value**, not a reference to a local object.
+7. Use the **correct mathematical formula** (especially for complex multiplication).
+8. **Precedence and associativity never change**.
+9. Some operators (`.`, `::`, `?:`, `sizeof`, etc.) **cannot be overloaded**.
+10. Write operator overloads to make objects behave like built-in types while preserving correct semantics.
+
